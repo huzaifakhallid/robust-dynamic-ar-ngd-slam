@@ -1,0 +1,25 @@
+# Virtual environments
+.venv/
+.venv-win/
+venv/
+project/.venv-win/
+
+# Python bytecode caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw RGB-D datasets (reproducible via project/scripts/download_datasets.sh)
+project/data/bonn/
+project/data/tum/
+project/data/custom/
+project/data/download*.log
+project/data/stress/*/rgb/
+project/data/stress/*/rgb.txt
+
+# Duplicate submission archive (rebuilt via project/scripts/package_submission.py)
+project/submission/code.zip
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
