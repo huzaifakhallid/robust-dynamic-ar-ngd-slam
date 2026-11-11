@@ -1,0 +1,387 @@
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: RGB-D
+Loading settings from /home/cv/ngd/NGD-SLAM/Examples/RGB-D/TUM3.yaml
+Camera1.k3 optional parameter does not exist...
+	-Loaded camera 1
+Camera.newHeight optional parameter does not exist...
+Camera.newWidth optional parameter does not exist...
+	-Loaded image info
+	-Loaded RGB-D calibration
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+----------------------------------
+SLAM settings: 
+	-Camera 1 parameters (Pinhole): [ 535.4 539.2 320.1 247.6 ]
+	-Camera 1 distortion parameters: [  0 0 0 0 ]
+	-Original image size: [ 640 , 480 ]
+	-Current image size: [ 640 , 480 ]
+	-Sequence FPS: 30
+	-RGB-D depth map factor: 5000
+	-Features per image: 1000
+	-ORB scale factor: 1.2
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch 
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name: 
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+Net use yolo-fastest
+
+-------
+Start processing sequence ...
+Images in the sequence: 866
+
+First KF:0; Map init KF:0
+New Map created with 356 points
+Average processing time of GrabImageRGBD(): 76.4066ms
+Frame 0 end
+Average processing time of GrabImageRGBD(): 64.1193ms
+Frame 1 end
+Average processing time of GrabImageRGBD(): 59.2686ms
+Frame 2 end
+Average processing time of GrabImageRGBD(): 52.2068ms
+Frame 3 end
+Average processing time of GrabImageRGBD(): 47.9697ms
+Frame 4 end
+Average processing time of GrabImageRGBD(): 45.0269ms
+Frame 5 end
+Average processing time of GrabImageRGBD(): 42.6921ms
+Frame 6 end
+Average processing time of GrabImageRGBD(): 40.823ms
+Frame 7 end
+Average processing time of GrabImageRGBD(): 39.6936ms
+Frame 8 end
+Average processing time of GrabImageRGBD(): 39.0684ms
+Frame 9 end
+Average processing time of GrabImageRGBD(): 38.0834ms
+Frame 10 end
+Average processing time of GrabImageRGBD(): 37.552ms
+Frame 11 end
+Average processing time of GrabImageRGBD(): 36.8842ms
+Frame 12 end
+Average processing time of GrabImageRGBD(): 36.5376ms
+Frame 13 end
+Average processing time of GrabImageRGBD(): 36.861ms
+Frame 14 end
+Average processing time of GrabImageRGBD(): 36.7557ms
+Frame 15 end
+Average processing time of GrabImageRGBD(): 36.2867ms
+Frame 16 end
+Average processing time of GrabImageRGBD(): 35.7459ms
+Frame 17 end
+Average processing time of GrabImageRGBD(): 35.6689ms
+Frame 18 end
+Average processing time of GrabImageRGBD(): 36.6824ms
+Frame 19 end
+Average processing time of GrabImageRGBD(): 36.3935ms
+Frame 20 end
+Average processing time of GrabImageRGBD(): 36.1137ms
+Frame 21 end
+Average processing time of GrabImageRGBD(): 36.6351ms
+Frame 22 end
+Average processing time of GrabImageRGBD(): 36.4276ms
+Frame 23 end
+Average processing time of GrabImageRGBD(): 35.7929ms
+Frame 24 end
+Average processing time of GrabImageRGBD(): 36.3408ms
+Frame 25 end
+Average processing time of GrabImageRGBD(): 37.0857ms
+Frame 26 end
+Average processing time of GrabImageRGBD(): 36.9677ms
+Frame 27 end
+Average processing time of GrabImageRGBD(): 37.5077ms
+Frame 28 end
+Average processing time of GrabImageRGBD(): 37.7685ms
+Frame 29 end
+Average processing time of GrabImageRGBD(): 37.5755ms
+Frame 30 end
+Average processing time of GrabImageRGBD(): 37.2459ms
+Frame 31 end
+Average processing time of GrabImageRGBD(): 37.828ms
+Frame 32 end
+Average processing time of GrabImageRGBD(): 37.6605ms
+Frame 33 end
+Average processing time of GrabImageRGBD(): 37.9829ms
+Frame 34 end
+Average processing time of GrabImageRGBD(): 38.586ms
+Frame 35 end
+Average processing time of GrabImageRGBD(): 39.0251ms
+Frame 36 end
+Average processing time of GrabImageRGBD(): 38.9772ms
+Frame 37 end
+Average processing time of GrabImageRGBD(): 39.2689ms
+Frame 38 end
+Average processing time of GrabImageRGBD(): 39.0118ms
+Frame 39 end
+Average processing time of GrabImageRGBD(): 38.7376ms
+Frame 40 end
+Average processing time of GrabImageRGBD(): 38.8735ms
+Frame 41 end
+Average processing time of GrabImageRGBD(): 39.1581ms
+Frame 42 end
+Average processing time of GrabImageRGBD(): 38.9107ms
+Frame 43 end
+Average processing time of GrabImageRGBD(): 38.8047ms
+Frame 44 end
+Average processing time of GrabImageRGBD(): 38.5546ms
+Frame 45 end
+Average processing time of GrabImageRGBD(): 38.5381ms
+Frame 46 end
+Average processing time of GrabImageRGBD(): 38.2467ms
+Frame 47 end
+Average processing time of GrabImageRGBD(): 38.1094ms
+Frame 48 end
+Average processing time of GrabImageRGBD(): 38.4914ms
+Frame 49 end
+Average processing time of GrabImageRGBD(): 38.8811ms
+Frame 50 end
+Average processing time of GrabImageRGBD(): 38.6959ms
+Frame 51 end
+Average processing time of GrabImageRGBD(): 38.7383ms
+Frame 52 end
+Average processing time of GrabImageRGBD(): 39.0242ms
+Frame 53 end
+Average processing time of GrabImageRGBD(): 38.8899ms
+Frame 54 end
+Average processing time of GrabImageRGBD(): 39.0894ms
+Frame 55 end
+Average processing time of GrabImageRGBD(): 38.9646ms
+Frame 56 end
+Average processing time of GrabImageRGBD(): 38.9584ms
+Frame 57 end
+Average processing time of GrabImageRGBD(): 38.8858ms
+Frame 58 end
+Average processing time of GrabImageRGBD(): 38.6662ms
+Frame 59 end
+Average processing time of GrabImageRGBD(): 38.9124ms
+Frame 60 end
+Average processing time of GrabImageRGBD(): 39.0711ms
+Frame 61 end
+Average processing time of GrabImageRGBD(): 38.9722ms
+Frame 62 end
+Average processing time of GrabImageRGBD(): 38.8393ms
+Frame 63 end
+Average processing time of GrabImageRGBD(): 38.6474ms
+Frame 64 end
+Average processing time of GrabImageRGBD(): 38.7313ms
+Frame 65 end
+Average processing time of GrabImageRGBD(): 38.9044ms
+Frame 66 end
+Average processing time of GrabImageRGBD(): 38.7428ms
+Frame 67 end
+Average processing time of GrabImageRGBD(): 38.5925ms
+Frame 68 end
+Average processing time of GrabImageRGBD(): 38.8324ms
+Frame 69 end
+Average processing time of GrabImageRGBD(): 38.7861ms
+Frame 70 end
+Average processing time of GrabImageRGBD(): 38.7054ms
+Frame 71 end
+Average processing time of GrabImageRGBD(): 38.6399ms
+Frame 72 end
+Average processing time of GrabImageRGBD(): 38.5461ms
+Frame 73 end
+Average processing time of GrabImageRGBD(): 38.453ms
+Frame 74 end
+Average processing time of GrabImageRGBD(): 38.5921ms
+Frame 75 end
+Average processing time of GrabImageRGBD(): 38.7606ms
+Frame 76 end
+Average processing time of GrabImageRGBD(): 38.8938ms
+Frame 77 end
+Average processing time of GrabImageRGBD(): 38.8799ms
+Frame 78 end
+Average processing time of GrabImageRGBD(): 38.8436ms
+Frame 79 end
+Average processing time of GrabImageRGBD(): 38.7344ms
+Frame 80 end
+Average processing time of GrabImageRGBD(): 38.7204ms
+Frame 81 end
+Average processing time of GrabImageRGBD(): 38.571ms
+Frame 82 end
+Average processing time of GrabImageRGBD(): 38.7804ms
+Frame 83 end
+Average processing time of GrabImageRGBD(): 38.689ms
+Frame 84 end
+Average processing time of GrabImageRGBD(): 38.6845ms
+Frame 85 end
+Average processing time of GrabImageRGBD(): 38.8543ms
+Frame 86 end
+Average processing time of GrabImageRGBD(): 39.0325ms
+Frame 87 end
+Average processing time of GrabImageRGBD(): 38.9574ms
+Frame 88 end
+Average processing time of GrabImageRGBD(): 38.8249ms
+Frame 89 end
+Average processing time of GrabImageRGBD(): 38.7654ms
+Frame 90 end
+Average processing time of GrabImageRGBD(): 38.9881ms
+Frame 91 end
+Average processing time of GrabImageRGBD(): 38.8848ms
+Frame 92 end
+Average processing time of GrabImageRGBD(): 39.4198ms
+Frame 93 end
+Average processing time of GrabImageRGBD(): 39.3361ms
+Frame 94 end
+Average processing time of GrabImageRGBD(): 39.2762ms
+Frame 95 end
+Average processing time of GrabImageRGBD(): 39.1981ms
+Frame 96 end
+Average processing time of GrabImageRGBD(): 39.346ms
+Frame 97 end
+Average processing time of GrabImageRGBD(): 39.2889ms
+Frame 98 end
+Average processing time of GrabImageRGBD(): 39.2142ms
+Frame 99 end
+Average processing time of GrabImageRGBD(): 39.3444ms
+Frame 100 end
+Average processing time of GrabImageRGBD(): 39.3581ms
+Frame 101 end
+Average processing time of GrabImageRGBD(): 39.33ms
+Frame 102 end
+Average processing time of GrabImageRGBD(): 39.2497ms
+Frame 103 end
+Average processing time of GrabImageRGBD(): 39.1735ms
+Frame 104 end
+Average processing time of GrabImageRGBD(): 39.297ms
+Frame 105 end
+Average processing time of GrabImageRGBD(): 39.219ms
+Frame 106 end
+Average processing time of GrabImageRGBD(): 39.2105ms
+Frame 107 end
+Average processing time of GrabImageRGBD(): 39.2125ms
+Frame 108 end
+Average processing time of GrabImageRGBD(): 39.3842ms
+Frame 109 end
+Average processing time of GrabImageRGBD(): 39.362ms
+Frame 110 end
+Average processing time of GrabImageRGBD(): 39.3216ms
+Frame 111 end
+Average processing time of GrabImageRGBD(): 39.4492ms
+Frame 112 end
+Average processing time of GrabImageRGBD(): 39.3159ms
+Frame 113 end
+Average processing time of GrabImageRGBD(): 39.253ms
+Frame 114 end
+Average processing time of GrabImageRGBD(): 39.3472ms
+Frame 115 end
+Average processing time of GrabImageRGBD(): 39.2974ms
+Frame 116 end
+Average processing time of GrabImageRGBD(): 39.2489ms
+Frame 117 end
+Average processing time of GrabImageRGBD(): 39.3498ms
+Frame 118 end
+Average processing time of GrabImageRGBD(): 39.4532ms
+Frame 119 end
+Average processing time of GrabImageRGBD(): 39.4157ms
+Frame 120 end
+Average processing time of GrabImageRGBD(): 39.2918ms
+Frame 121 end
+Average processing time of GrabImageRGBD(): 39.351ms
+Frame 122 end
+Average processing time of GrabImageRGBD(): 39.2835ms
+Frame 123 end
+Average processing time of GrabImageRGBD(): 39.2272ms
+Frame 124 end
+Average processing time of GrabImageRGBD(): 39.118ms
+Frame 125 end
+Average processing time of GrabImageRGBD(): 39.2154ms
+Frame 126 end
+Average processing time of GrabImageRGBD(): 39.3688ms
+Frame 127 end
+Average processing time of GrabImageRGBD(): 39.3048ms
+Frame 128 end
+Average processing time of GrabImageRGBD(): 39.2688ms
+Frame 129 end
+Average processing time of GrabImageRGBD(): 39.2853ms
+Frame 130 end
+Average processing time of GrabImageRGBD(): 39.3558ms
+Frame 131 end
+Average processing time of GrabImageRGBD(): 39.2002ms
+Frame 132 end
+Average processing time of GrabImageRGBD(): 39.0892ms
+Frame 133 end
+Average processing time of GrabImageRGBD(): 38.9912ms
+Frame 134 end
+Average processing time of GrabImageRGBD(): 39.0618ms
+Frame 135 end
+Average processing time of GrabImageRGBD(): 38.9745ms
+Frame 136 end
+Average processing time of GrabImageRGBD(): 39.0249ms
+Frame 137 end
+Average processing time of GrabImageRGBD(): 38.9546ms
+Frame 138 end
+Average processing time of GrabImageRGBD(): 39.0285ms
+Frame 139 end
+Average processing time of GrabImageRGBD(): 39.1347ms
+Frame 140 end
+Average processing time of GrabImageRGBD(): 39.1678ms
+Frame 141 end
+Average processing time of GrabImageRGBD(): 39.2218ms
+Frame 142 end
+Average processing time of GrabImageRGBD(): 39.2781ms
+Frame 143 end
+Average processing time of GrabImageRGBD(): 39.3185ms
+Frame 144 end
+Average processing time of GrabImageRGBD(): 39.35ms
+Frame 145 end
+Average processing time of GrabImageRGBD(): 39.3812ms
+Frame 146 end
+Average processing time of GrabImageRGBD(): 39.352ms
+Frame 147 end
+Average processing time of GrabImageRGBD(): 39.4346ms
+Frame 148 end
+Average processing time of GrabImageRGBD(): 39.3162ms
+Frame 149 end
+Average processing time of GrabImageRGBD(): 39.3318ms
+Frame 150 end
+Average processing time of GrabImageRGBD(): 39.3461ms
+Frame 151 end
+Average processing time of GrabImageRGBD(): 39.3691ms
+Frame 152 end
+Average processing time of GrabImageRGBD(): 39.2156ms
+Frame 153 end
+Average processing time of GrabImageRGBD(): 39.2024ms
+Frame 154 end
+Average processing time of GrabImageRGBD(): 39.2423ms
+Frame 155 end
+Average processing time of GrabImageRGBD(): 39.0826ms
+Frame 156 end
+Average processing time of GrabImageRGBD(): 38.9661ms
+Frame 157 end
+Average processing time of GrabImageRGBD(): 39.0234ms
+Frame 158 end
+Average processing time of GrabImageRGBD(): 38.9184ms
+Frame 159 end
+Fail to track local map!!!!!!!!!!!!!!!
+Average processing time of GrabImageRGBD(): 38.9279ms
+Frame 160 end
+Not enough matches for SearchByOpticalFlow() !!
+Fail to track local map!!!!!!!!!!!!!!!
+Average processing time of GrabImageRGBD(): 39.1719ms
+Frame 161 end
+terminate called after throwing an instance of 'cv::Exception'
+  what():  OpenCV(4.5.4) ./modules/video/src/lkpyramid.cpp:1260: error: (-215:Assertion failed) (npoints = prevPtsMat.checkVector(2, CV_32F, true)) >= 0 in function 'calc'
+
+exit_status 134
+wall_time_s 35.875945567
