@@ -1,0 +1,2227 @@
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: RGB-D
+Loading settings from /mnt/c/Users/huzaifakhallid/Desktop/Computer Vision/project/baseline/configs/Bonn.yaml
+Camera1.k3 optional parameter does not exist...
+	-Loaded camera 1
+Camera.newHeight optional parameter does not exist...
+Camera.newWidth optional parameter does not exist...
+	-Loaded image info
+	-Loaded RGB-D calibration
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+----------------------------------
+SLAM settings: 
+	-Camera 1 parameters (Pinhole): [ 542.823 542.577 315.594 237.756 ]
+	-Camera 1 distortion parameters: [  0.039903 -0.099343 -0.00073 -0.000144 ]
+	-Original image size: [ 640 , 480 ]
+	-Current image size: [ 640 , 480 ]
+	-Sequence FPS: 30
+	-RGB-D depth map factor: 5000
+	-Features per image: 1000
+	-ORB scale factor: 1.2
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch 
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name: 
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+Net use yolo-fastest
+
+-------
+Start processing sequence ...
+Images in the sequence: 720
+
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.741470.png'): can't open file for writing: permission denied
+First KF:0; Map init KF:0
+New Map created with 889 points
+Average processing time of GrabImageRGBD(): 49.1678ms
+Frame 0 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.774300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 33.5653ms
+Frame 1 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.807780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 28.2297ms
+Frame 2 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.841290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 26.4043ms
+Frame 3 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.874790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 22.486ms
+Frame 4 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.908300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7022ms
+Frame 5 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.941820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7894ms
+Frame 6 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265158.975330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0442ms
+Frame 7 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.008680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.657ms
+Frame 8 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.042060.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.9059ms
+Frame 9 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.075570.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.033ms
+Frame 10 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.108230.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1617ms
+Frame 11 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.141920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1018ms
+Frame 12 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.175430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9404ms
+Frame 13 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.208950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.4549ms
+Frame 14 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.242470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.042ms
+Frame 15 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.275810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0305ms
+Frame 16 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.309300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.3857ms
+Frame 17 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.342820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9907ms
+Frame 18 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.376330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.5136ms
+Frame 19 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.409850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8917ms
+Frame 20 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.443360.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4746ms
+Frame 21 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.476880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0319ms
+Frame 22 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.510430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0134ms
+Frame 23 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.544110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7848ms
+Frame 24 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.577920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6191ms
+Frame 25 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.611470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.2873ms
+Frame 26 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.645020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.5122ms
+Frame 27 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.678550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4795ms
+Frame 28 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.712070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4812ms
+Frame 29 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.745590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4103ms
+Frame 30 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.779100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.3152ms
+Frame 31 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.812620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.0262ms
+Frame 32 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.846140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4809ms
+Frame 33 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.879650.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4305ms
+Frame 34 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.913170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.5534ms
+Frame 35 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.946680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.3932ms
+Frame 36 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265159.980200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7179ms
+Frame 37 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.013710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8387ms
+Frame 38 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.047200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8077ms
+Frame 39 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.080720.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7061ms
+Frame 40 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.114230.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.4772ms
+Frame 41 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.147750.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.3618ms
+Frame 42 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.181260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.3328ms
+Frame 43 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.214890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6942ms
+Frame 44 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.248410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6619ms
+Frame 45 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.281810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.5794ms
+Frame 46 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.315190.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7375ms
+Frame 47 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.348710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7219ms
+Frame 48 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.382220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6956ms
+Frame 49 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.415860.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7197ms
+Frame 50 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.449380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6713ms
+Frame 51 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.482970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6262ms
+Frame 52 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.516480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.5995ms
+Frame 53 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.550000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8547ms
+Frame 54 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.583440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8309ms
+Frame 55 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.616960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7627ms
+Frame 56 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.650440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7383ms
+Frame 57 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.683950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6782ms
+Frame 58 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.717470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8826ms
+Frame 59 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.750980.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8453ms
+Frame 60 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.784500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7343ms
+Frame 61 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.818020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0106ms
+Frame 62 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.851530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.035ms
+Frame 63 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.885020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9657ms
+Frame 64 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.918500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9489ms
+Frame 65 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.952010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9436ms
+Frame 66 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265160.985530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9454ms
+Frame 67 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.019010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8702ms
+Frame 68 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.052520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8763ms
+Frame 69 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.086030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.852ms
+Frame 70 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.119550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.072ms
+Frame 71 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.153020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1931ms
+Frame 72 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.186500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1061ms
+Frame 73 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.220010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0604ms
+Frame 74 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.253530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9738ms
+Frame 75 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.287040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.895ms
+Frame 76 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.320520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8633ms
+Frame 77 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.354030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8651ms
+Frame 78 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.387340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8423ms
+Frame 79 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.420750.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7603ms
+Frame 80 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.454260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7024ms
+Frame 81 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.487770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.859ms
+Frame 82 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.521260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.771ms
+Frame 83 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.554780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.7111ms
+Frame 84 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.588290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.6951ms
+Frame 85 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.621810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8649ms
+Frame 86 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.655330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.947ms
+Frame 87 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.688870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9377ms
+Frame 88 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.722380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9153ms
+Frame 89 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.755880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8802ms
+Frame 90 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.789420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8403ms
+Frame 91 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.822970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8734ms
+Frame 92 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.856510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0717ms
+Frame 93 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.890040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1173ms
+Frame 94 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.923550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1409ms
+Frame 95 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.957080.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1117ms
+Frame 96 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265161.990590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0922ms
+Frame 97 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.024120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0001ms
+Frame 98 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.057630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9534ms
+Frame 99 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.091140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9404ms
+Frame 100 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.124670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1218ms
+Frame 101 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.158180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1368ms
+Frame 102 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.191700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.1298ms
+Frame 103 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.225210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0423ms
+Frame 104 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.258730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0562ms
+Frame 105 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.292250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9768ms
+Frame 106 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.325760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.929ms
+Frame 107 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.359280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9632ms
+Frame 108 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.392770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9184ms
+Frame 109 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.426290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.906ms
+Frame 110 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.459800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9007ms
+Frame 111 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.493290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8592ms
+Frame 112 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.526790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8419ms
+Frame 113 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.560310.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8095ms
+Frame 114 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.593820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9698ms
+Frame 115 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.627320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.9502ms
+Frame 116 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.660840.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 14.8668ms
+Frame 117 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.694350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.0406ms
+Frame 118 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.727870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.2801ms
+Frame 119 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.761380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.5307ms
+Frame 120 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.794890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.5124ms
+Frame 121 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.828410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.659ms
+Frame 122 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.861920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9151ms
+Frame 123 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.895450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9481ms
+Frame 124 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.928960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9444ms
+Frame 125 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.962480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.933ms
+Frame 126 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265162.996000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9486ms
+Frame 127 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.029550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9382ms
+Frame 128 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.063070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9803ms
+Frame 129 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.096590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9104ms
+Frame 130 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.130120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9087ms
+Frame 131 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.163690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.8668ms
+Frame 132 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.197210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7965ms
+Frame 133 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.230730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7878ms
+Frame 134 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.264320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7565ms
+Frame 135 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.297760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7423ms
+Frame 136 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.331270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7212ms
+Frame 137 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.364790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.6993ms
+Frame 138 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.398300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7097ms
+Frame 139 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.431820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.6841ms
+Frame 140 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.465670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.6787ms
+Frame 141 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.499260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.6804ms
+Frame 142 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.532780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.7979ms
+Frame 143 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.566300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.8694ms
+Frame 144 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.599820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.9564ms
+Frame 145 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.633350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 15.968ms
+Frame 146 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.666870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1062ms
+Frame 147 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.700380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1612ms
+Frame 148 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.733900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1805ms
+Frame 149 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.767390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2088ms
+Frame 150 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.800910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1963ms
+Frame 151 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.834430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1598ms
+Frame 152 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.867940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.164ms
+Frame 153 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.901460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.156ms
+Frame 154 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.934920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1588ms
+Frame 155 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265163.968440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0894ms
+Frame 156 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.001940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.075ms
+Frame 157 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.035450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0795ms
+Frame 158 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.068940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1515ms
+Frame 159 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.102420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1051ms
+Frame 160 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.135900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0893ms
+Frame 161 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.169390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0818ms
+Frame 162 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.202880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.085ms
+Frame 163 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.236390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0702ms
+Frame 164 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.269910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0764ms
+Frame 165 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.303420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0768ms
+Frame 166 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.336940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0709ms
+Frame 167 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.370460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0687ms
+Frame 168 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.403970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0572ms
+Frame 169 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.437490.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0268ms
+Frame 170 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.471000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0116ms
+Frame 171 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.504510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1146ms
+Frame 172 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.538030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.0924ms
+Frame 173 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.571450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1023ms
+Frame 174 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.604960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1274ms
+Frame 175 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.638320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1101ms
+Frame 176 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.671700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1324ms
+Frame 177 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.705220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.229ms
+Frame 178 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.738730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1844ms
+Frame 179 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.772250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2962ms
+Frame 180 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.805770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2969ms
+Frame 181 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.839270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2684ms
+Frame 182 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.872740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2154ms
+Frame 183 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.906300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2008ms
+Frame 184 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.939820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3146ms
+Frame 185 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265164.973330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3232ms
+Frame 186 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.006850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3158ms
+Frame 187 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.040310.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3008ms
+Frame 188 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.073830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2804ms
+Frame 189 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.107390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2703ms
+Frame 190 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.140890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.241ms
+Frame 191 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.174400.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3037ms
+Frame 192 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.207920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3013ms
+Frame 193 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.241430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2948ms
+Frame 194 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.274950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2959ms
+Frame 195 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.308470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.297ms
+Frame 196 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.342000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2484ms
+Frame 197 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.375540.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2533ms
+Frame 198 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.409070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2446ms
+Frame 199 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.443020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.345ms
+Frame 200 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.476630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3379ms
+Frame 201 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.510150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2847ms
+Frame 202 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.543750.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2786ms
+Frame 203 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.577270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2264ms
+Frame 204 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.610780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2002ms
+Frame 205 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.644300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2208ms
+Frame 206 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.677820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2001ms
+Frame 207 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.711330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1809ms
+Frame 208 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.744760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1924ms
+Frame 209 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.778270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.282ms
+Frame 210 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.811490.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2885ms
+Frame 211 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.844830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2588ms
+Frame 212 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.878350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2295ms
+Frame 213 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.911790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.1962ms
+Frame 214 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.945260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3356ms
+Frame 215 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265165.978770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3254ms
+Frame 216 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.012290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3357ms
+Frame 217 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.045800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3364ms
+Frame 218 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.079370.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3102ms
+Frame 219 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.112960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3254ms
+Frame 220 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.146480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.345ms
+Frame 221 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.179920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3089ms
+Frame 222 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.213390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2752ms
+Frame 223 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.246830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3638ms
+Frame 224 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.280330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3832ms
+Frame 225 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.313810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3979ms
+Frame 226 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.347330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3591ms
+Frame 227 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.380830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3643ms
+Frame 228 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.414360.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3431ms
+Frame 229 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.447880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3268ms
+Frame 230 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.481390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3196ms
+Frame 231 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.514910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3741ms
+Frame 232 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.548430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.355ms
+Frame 233 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.581940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3346ms
+Frame 234 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.615460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3108ms
+Frame 235 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.649000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3195ms
+Frame 236 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.682680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.2926ms
+Frame 237 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.716330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.3095ms
+Frame 238 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.750110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.4406ms
+Frame 239 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.783630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.4857ms
+Frame 240 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.817150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.5056ms
+Frame 241 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.850700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.6419ms
+Frame 242 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.884220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.7023ms
+Frame 243 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.917730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.7267ms
+Frame 244 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.951250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.7895ms
+Frame 245 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265166.984770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.8885ms
+Frame 246 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.018280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 16.9438ms
+Frame 247 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.051760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.0094ms
+Frame 248 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.085130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.1048ms
+Frame 249 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.118620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.1317ms
+Frame 250 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.152130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.1658ms
+Frame 251 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.185630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.259ms
+Frame 252 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.219140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.433ms
+Frame 253 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.252660.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.5154ms
+Frame 254 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.286170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.6551ms
+Frame 255 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.319690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.6991ms
+Frame 256 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.353200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.7226ms
+Frame 257 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.386700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 17.8612ms
+Frame 258 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.420220.png'): can't open file for writing: permission denied
+[improved] optical-flow tracking failed -> forcing ORB tracking (1)
+Average processing time of GrabImageRGBD(): 17.9904ms
+Frame 259 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.453740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.0567ms
+Frame 260 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.487250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.0851ms
+Frame 261 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.520730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.1745ms
+Frame 262 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.554250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.2011ms
+Frame 263 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.587800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.255ms
+Frame 264 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.621380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3594ms
+Frame 265 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.654890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3859ms
+Frame 266 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.688410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4043ms
+Frame 267 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.721910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5132ms
+Frame 268 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.755420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5489ms
+Frame 269 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.788940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5772ms
+Frame 270 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.822450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6873ms
+Frame 271 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.855970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7133ms
+Frame 272 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.889490.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7348ms
+Frame 273 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.923000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8555ms
+Frame 274 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.956520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8951ms
+Frame 275 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265167.990060.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9122ms
+Frame 276 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.023580.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9318ms
+Frame 277 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.057100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9378ms
+Frame 278 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.090610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9406ms
+Frame 279 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.124100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0234ms
+Frame 280 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.157700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0341ms
+Frame 281 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.191500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0449ms
+Frame 282 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.225010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0814ms
+Frame 283 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.258530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.163ms
+Frame 284 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.292050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1778ms
+Frame 285 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.325560.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2118ms
+Frame 286 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.359080.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2435ms
+Frame 287 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.392590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2431ms
+Frame 288 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.425870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2514ms
+Frame 289 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.459390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3156ms
+Frame 290 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.492890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3441ms
+Frame 291 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.526400.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3629ms
+Frame 292 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.559900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4696ms
+Frame 293 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.593420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5262ms
+Frame 294 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.626930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5486ms
+Frame 295 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.660340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6825ms
+Frame 296 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.693850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7177ms
+Frame 297 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.727350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7323ms
+Frame 298 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.760890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7848ms
+Frame 299 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.794400.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8803ms
+Frame 300 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.827920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9109ms
+Frame 301 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.861440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9449ms
+Frame 302 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.894950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9945ms
+Frame 303 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.928470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1194ms
+Frame 304 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.961970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1644ms
+Frame 305 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265168.995480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1912ms
+Frame 306 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.029130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2003ms
+Frame 307 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.062680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3257ms
+Frame 308 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.096190.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3895ms
+Frame 309 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.129850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4154ms
+Frame 310 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.163370.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.511ms
+Frame 311 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.196890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5608ms
+Frame 312 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.230410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5908ms
+Frame 313 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.263910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6171ms
+Frame 314 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.297290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7014ms
+Frame 315 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.330560.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7293ms
+Frame 316 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.364000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7294ms
+Frame 317 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.397590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7553ms
+Frame 318 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.431110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.834ms
+Frame 319 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.464620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9026ms
+Frame 320 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.498140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9142ms
+Frame 321 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.531610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9557ms
+Frame 322 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.565130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9727ms
+Frame 323 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.598610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0509ms
+Frame 324 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.632100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0781ms
+Frame 325 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.665610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0741ms
+Frame 326 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.699160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0998ms
+Frame 327 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.732710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1127ms
+Frame 328 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.766270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1194ms
+Frame 329 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.799780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1173ms
+Frame 330 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.833260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1262ms
+Frame 331 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.866770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1176ms
+Frame 332 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.900250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1077ms
+Frame 333 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.933740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1721ms
+Frame 334 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265169.967260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1832ms
+Frame 335 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.000710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1761ms
+Frame 336 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.034230.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1925ms
+Frame 337 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.067750.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1776ms
+Frame 338 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.101260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1619ms
+Frame 339 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.134780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1619ms
+Frame 340 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.168290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1574ms
+Frame 341 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.201770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1413ms
+Frame 342 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.235280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1269ms
+Frame 343 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.268770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.1001ms
+Frame 344 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.302290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0696ms
+Frame 345 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.335800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0647ms
+Frame 346 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.369320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0598ms
+Frame 347 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.402860.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.0534ms
+Frame 348 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.436390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 21.014ms
+Frame 349 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.469920.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9936ms
+Frame 350 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.503480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9904ms
+Frame 351 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.536950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9473ms
+Frame 352 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.570470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9079ms
+Frame 353 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.603980.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9712ms
+Frame 354 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.637580.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9808ms
+Frame 355 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.671020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9856ms
+Frame 356 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.704610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9913ms
+Frame 357 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.738120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9923ms
+Frame 358 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.771640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9909ms
+Frame 359 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.805160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9795ms
+Frame 360 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.838670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9483ms
+Frame 361 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.872110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9189ms
+Frame 362 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.905620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9141ms
+Frame 363 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.939110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8743ms
+Frame 364 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265170.972630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8526ms
+Frame 365 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.006150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.9037ms
+Frame 366 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.039660.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8952ms
+Frame 367 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.073180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8774ms
+Frame 368 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.106690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8561ms
+Frame 369 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.140100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8274ms
+Frame 370 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.173620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8189ms
+Frame 371 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.207110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7946ms
+Frame 372 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.240620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8416ms
+Frame 373 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.274140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8483ms
+Frame 374 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.307650.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8358ms
+Frame 375 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.341200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.8062ms
+Frame 376 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.375380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.791ms
+Frame 377 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.408990.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.753ms
+Frame 378 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.442510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7544ms
+Frame 379 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.476220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7332ms
+Frame 380 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.509740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.7155ms
+Frame 381 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.543260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.697ms
+Frame 382 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.576620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6906ms
+Frame 383 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.609270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6703ms
+Frame 384 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.642790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.649ms
+Frame 385 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.676300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6481ms
+Frame 386 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.709820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6452ms
+Frame 387 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.744100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.6135ms
+Frame 388 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.777620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5832ms
+Frame 389 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.811130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.569ms
+Frame 390 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.844400.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5547ms
+Frame 391 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.877400.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5261ms
+Frame 392 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.910870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5003ms
+Frame 393 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.944380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5023ms
+Frame 394 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265171.977900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5425ms
+Frame 395 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.011410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5353ms
+Frame 396 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.044900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5277ms
+Frame 397 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.078410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5125ms
+Frame 398 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.111930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4872ms
+Frame 399 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.145440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4707ms
+Frame 400 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.179360.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4649ms
+Frame 401 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.212880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.458ms
+Frame 402 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.246050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4633ms
+Frame 403 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.279480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4389ms
+Frame 404 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.312550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4746ms
+Frame 405 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.346370.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4751ms
+Frame 406 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.380030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4821ms
+Frame 407 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.413630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4881ms
+Frame 408 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.447120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.483ms
+Frame 409 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.480640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4589ms
+Frame 410 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.514160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4603ms
+Frame 411 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.547670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4607ms
+Frame 412 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.581190.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.434ms
+Frame 413 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.614700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4639ms
+Frame 414 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.648220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4688ms
+Frame 415 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.681740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4824ms
+Frame 416 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.715250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4667ms
+Frame 417 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.748770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4468ms
+Frame 418 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.782340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5065ms
+Frame 419 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.815950.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5126ms
+Frame 420 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.849500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4927ms
+Frame 421 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.883020.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4854ms
+Frame 422 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.916620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4653ms
+Frame 423 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.950180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5049ms
+Frame 424 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265172.983700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.5056ms
+Frame 425 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.017240.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4843ms
+Frame 426 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.050760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4742ms
+Frame 427 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.084270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4511ms
+Frame 428 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.117790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4857ms
+Frame 429 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.151280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4839ms
+Frame 430 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.184790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4915ms
+Frame 431 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.218290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4829ms
+Frame 432 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.251780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4671ms
+Frame 433 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.285290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4483ms
+Frame 434 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.318770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4764ms
+Frame 435 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.352280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4623ms
+Frame 436 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.385760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4657ms
+Frame 437 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.419260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4465ms
+Frame 438 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.452780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4381ms
+Frame 439 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.486270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.4139ms
+Frame 440 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.519780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3954ms
+Frame 441 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.553290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3764ms
+Frame 442 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.586810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.357ms
+Frame 443 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.620270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.325ms
+Frame 444 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.653740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3729ms
+Frame 445 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.687220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3702ms
+Frame 446 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.720630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3652ms
+Frame 447 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.754150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3629ms
+Frame 448 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.787670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3683ms
+Frame 449 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.821180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3599ms
+Frame 450 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.854700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3551ms
+Frame 451 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.888190.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3219ms
+Frame 452 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.921690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3084ms
+Frame 453 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.955200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.279ms
+Frame 454 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265173.988740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.251ms
+Frame 455 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.022280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2969ms
+Frame 456 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.055930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2997ms
+Frame 457 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.089860.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.292ms
+Frame 458 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.123380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2809ms
+Frame 459 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.156890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2725ms
+Frame 460 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.190510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3067ms
+Frame 461 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.224120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3123ms
+Frame 462 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.257540.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3064ms
+Frame 463 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.290960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.284ms
+Frame 464 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.324100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2674ms
+Frame 465 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.357610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2608ms
+Frame 466 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.391130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.251ms
+Frame 467 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.424640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2335ms
+Frame 468 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.458160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2802ms
+Frame 469 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.491640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.274ms
+Frame 470 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.525130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2664ms
+Frame 471 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.558640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2519ms
+Frame 472 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.592160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2319ms
+Frame 473 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.625690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2709ms
+Frame 474 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.659210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2673ms
+Frame 475 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.692720.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2513ms
+Frame 476 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.726240.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2345ms
+Frame 477 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.759760.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2306ms
+Frame 478 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.793280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2203ms
+Frame 479 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.826800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2108ms
+Frame 480 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.860320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2495ms
+Frame 481 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.893830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2526ms
+Frame 482 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.927350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2468ms
+Frame 483 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.960890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2294ms
+Frame 484 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265174.994420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.22ms
+Frame 485 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.027970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2259ms
+Frame 486 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.061480.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2846ms
+Frame 487 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.095000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.3038ms
+Frame 488 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.128510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2917ms
+Frame 489 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.162060.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2794ms
+Frame 490 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.195610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2692ms
+Frame 491 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.229120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2586ms
+Frame 492 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.262640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2448ms
+Frame 493 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.296050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2265ms
+Frame 494 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.329530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2182ms
+Frame 495 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.363040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1879ms
+Frame 496 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.396570.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2213ms
+Frame 497 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.430080.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.2132ms
+Frame 498 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.463570.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1873ms
+Frame 499 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.497090.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1614ms
+Frame 500 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.530600.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1365ms
+Frame 501 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.564120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1309ms
+Frame 502 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.597660.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.115ms
+Frame 503 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.631180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.095ms
+Frame 504 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.664700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0846ms
+Frame 505 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.698220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0817ms
+Frame 506 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.731730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1052ms
+Frame 507 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.765310.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.1163ms
+Frame 508 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.798940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0898ms
+Frame 509 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.832580.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0762ms
+Frame 510 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.865980.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0553ms
+Frame 511 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.899490.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.03ms
+Frame 512 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.933130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0645ms
+Frame 513 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265175.966700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0593ms
+Frame 514 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.000220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0451ms
+Frame 515 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.034090.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0383ms
+Frame 516 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.067610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0265ms
+Frame 517 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.101120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0102ms
+Frame 518 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.134640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0136ms
+Frame 519 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.168150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9966ms
+Frame 520 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.201670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0356ms
+Frame 521 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.234830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0343ms
+Frame 522 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.268290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0208ms
+Frame 523 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.302220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9968ms
+Frame 524 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.335730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9849ms
+Frame 525 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.369250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0183ms
+Frame 526 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.402770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0128ms
+Frame 527 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.436120.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0057ms
+Frame 528 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.469640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9934ms
+Frame 529 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.503030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9738ms
+Frame 530 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.536550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9579ms
+Frame 531 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.570070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0035ms
+Frame 532 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.603590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0136ms
+Frame 533 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.637100.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0098ms
+Frame 534 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.670610.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 20.0079ms
+Frame 535 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.704130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9946ms
+Frame 536 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.737650.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9844ms
+Frame 537 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.771170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9595ms
+Frame 538 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.804680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9513ms
+Frame 539 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.838070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9405ms
+Frame 540 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.871710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9225ms
+Frame 541 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.905220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.951ms
+Frame 542 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.938620.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9422ms
+Frame 543 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265176.971730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.927ms
+Frame 544 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.005210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9032ms
+Frame 545 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.038730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8876ms
+Frame 546 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.072220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8825ms
+Frame 547 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.105740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9106ms
+Frame 548 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.139250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.9041ms
+Frame 549 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.172790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8906ms
+Frame 550 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.206340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.878ms
+Frame 551 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.239860.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.879ms
+Frame 552 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.273380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8748ms
+Frame 553 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.340470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8649ms
+Frame 554 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.373940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8493ms
+Frame 555 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.407500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8446ms
+Frame 556 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.441050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8741ms
+Frame 557 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.474570.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8807ms
+Frame 558 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.508130.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8749ms
+Frame 559 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.541600.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.856ms
+Frame 560 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.575170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.833ms
+Frame 561 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.608700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8384ms
+Frame 562 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.642230.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8328ms
+Frame 563 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.675800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.829ms
+Frame 564 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.709280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.815ms
+Frame 565 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.742800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.8002ms
+Frame 566 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.776320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7922ms
+Frame 567 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.809870.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7752ms
+Frame 568 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.843530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7553ms
+Frame 569 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.877040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7846ms
+Frame 570 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.910560.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7858ms
+Frame 571 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.943900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7767ms
+Frame 572 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265177.977450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7728ms
+Frame 573 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.010930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7567ms
+Frame 574 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.044440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7554ms
+Frame 575 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.077500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.742ms
+Frame 576 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.110990.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7381ms
+Frame 577 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.144440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7226ms
+Frame 578 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.177880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7067ms
+Frame 579 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.211390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.7087ms
+Frame 580 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.244980.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6916ms
+Frame 581 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.278570.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6801ms
+Frame 582 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.312090.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6612ms
+Frame 583 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.345600.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6564ms
+Frame 584 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.379140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.65ms
+Frame 585 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.412710.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.643ms
+Frame 586 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.446360.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6288ms
+Frame 587 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.479740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.6063ms
+Frame 588 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.513300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.587ms
+Frame 589 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.546810.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5744ms
+Frame 590 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.580330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5663ms
+Frame 591 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.613840.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5445ms
+Frame 592 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.647360.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5388ms
+Frame 593 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.680880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5245ms
+Frame 594 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.714390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5112ms
+Frame 595 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.747910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5328ms
+Frame 596 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.781420.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5272ms
+Frame 597 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.814940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.518ms
+Frame 598 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.848460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.5074ms
+Frame 599 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.881970.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4908ms
+Frame 600 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.915500.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4822ms
+Frame 601 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.949000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4835ms
+Frame 602 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265178.982520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.461ms
+Frame 603 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.016050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4631ms
+Frame 604 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.049590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4461ms
+Frame 605 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.083110.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4423ms
+Frame 606 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.116660.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4258ms
+Frame 607 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.150190.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.4194ms
+Frame 608 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.183700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.404ms
+Frame 609 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.217210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3965ms
+Frame 610 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.250730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3776ms
+Frame 611 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.284290.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3605ms
+Frame 612 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.317830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3464ms
+Frame 613 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.351320.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3343ms
+Frame 614 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.384790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3246ms
+Frame 615 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.418310.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3199ms
+Frame 616 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.451890.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.3113ms
+Frame 617 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.485410.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2965ms
+Frame 618 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.518850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2795ms
+Frame 619 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.552170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.26ms
+Frame 620 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.585960.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2561ms
+Frame 621 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.619470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2422ms
+Frame 622 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.652990.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2253ms
+Frame 623 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.687250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.2022ms
+Frame 624 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.720770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1889ms
+Frame 625 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.754280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1781ms
+Frame 626 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.787800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1683ms
+Frame 627 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.820380.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1526ms
+Frame 628 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.854450.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1427ms
+Frame 629 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.888350.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1328ms
+Frame 630 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.921640.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1135ms
+Frame 631 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.955000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.1076ms
+Frame 632 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265179.988510.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0975ms
+Frame 633 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.022030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0792ms
+Frame 634 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.055540.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0642ms
+Frame 635 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.088900.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0532ms
+Frame 636 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.122030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0741ms
+Frame 637 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.155530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0722ms
+Frame 638 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.189050.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0635ms
+Frame 639 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.222560.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0553ms
+Frame 640 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.256090.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0501ms
+Frame 641 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.289600.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0424ms
+Frame 642 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.322700.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0354ms
+Frame 643 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.356030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0235ms
+Frame 644 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.389550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 19.0081ms
+Frame 645 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.423060.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9928ms
+Frame 646 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.456580.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9817ms
+Frame 647 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.490280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9695ms
+Frame 648 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.523910.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9486ms
+Frame 649 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.557780.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9405ms
+Frame 650 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.591430.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9287ms
+Frame 651 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.624940.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9158ms
+Frame 652 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.658460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.9103ms
+Frame 653 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.692040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8985ms
+Frame 654 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.725560.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8897ms
+Frame 655 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.759010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8786ms
+Frame 656 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.792520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.888ms
+Frame 657 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.826040.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8741ms
+Frame 658 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.859550.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8657ms
+Frame 659 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.893140.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.857ms
+Frame 660 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.926650.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8429ms
+Frame 661 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.960170.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8384ms
+Frame 662 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265180.993680.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8171ms
+Frame 663 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.027280.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.8006ms
+Frame 664 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.060800.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7925ms
+Frame 665 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.094310.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7785ms
+Frame 666 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.127820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7755ms
+Frame 667 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.161340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7609ms
+Frame 668 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.194690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7515ms
+Frame 669 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.228200.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7522ms
+Frame 670 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.261720.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7471ms
+Frame 671 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.295300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7334ms
+Frame 672 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.328820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.7211ms
+Frame 673 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.362330.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.706ms
+Frame 674 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.395850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6955ms
+Frame 675 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.429300.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6817ms
+Frame 676 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.462820.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6732ms
+Frame 677 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.496340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6711ms
+Frame 678 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.529850.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6709ms
+Frame 679 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.563370.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6563ms
+Frame 680 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.596930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6374ms
+Frame 681 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.630460.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6244ms
+Frame 682 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.663980.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6122ms
+Frame 683 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.697520.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6055ms
+Frame 684 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.731180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.6005ms
+Frame 685 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.764690.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5927ms
+Frame 686 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.798210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5888ms
+Frame 687 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.831720.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5834ms
+Frame 688 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.865270.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5763ms
+Frame 689 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.898790.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5699ms
+Frame 690 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.932340.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5698ms
+Frame 691 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.965930.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5598ms
+Frame 692 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265181.999440.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5504ms
+Frame 693 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.033030.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.539ms
+Frame 694 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.066470.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5196ms
+Frame 695 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.099880.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.5111ms
+Frame 696 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.133390.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4951ms
+Frame 697 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.166770.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4902ms
+Frame 698 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.200150.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4839ms
+Frame 699 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.233650.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4808ms
+Frame 700 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.267180.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4798ms
+Frame 701 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.300830.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4748ms
+Frame 702 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.334490.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4667ms
+Frame 703 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.368000.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4625ms
+Frame 704 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.401630.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4604ms
+Frame 705 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.435210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.454ms
+Frame 706 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.468730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4497ms
+Frame 707 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.502260.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4418ms
+Frame 708 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.536010.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4361ms
+Frame 709 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.569530.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4202ms
+Frame 710 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.603070.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.4162ms
+Frame 711 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.636590.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3991ms
+Frame 712 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.670160.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3896ms
+Frame 713 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.703670.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3817ms
+Frame 714 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.737210.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3723ms
+Frame 715 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.770730.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3622ms
+Frame 716 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.804220.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3519ms
+Frame 717 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.837740.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3485ms
+Frame 718 end
+[ WARN:0] global ./modules/imgcodecs/src/loadsave.cpp (771) imwrite_ imwrite_('/1548265182.871250.png'): can't open file for writing: permission denied
+Average processing time of GrabImageRGBD(): 18.3365ms
+Frame 719 end
+Shutdown
+-------
+
+median tracking time: 0.0194732
+mean tracking time: 0.0228513
+
+Saving camera trajectory to CameraTrajectory.txt ...
+
+Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+exit_status 0
+wall_time_s 83.608367478
