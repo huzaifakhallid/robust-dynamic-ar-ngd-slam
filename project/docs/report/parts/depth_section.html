@@ -1,0 +1,18 @@
+<h3>8.5 Towards sensor-free occlusion: monocular depth</h3>
+<p>Phones such as ours have no depth sensor, so AR occlusion would need estimated depth. We exported Depth Anything
+V2-Small [13] to ONNX, ran it with OpenVINO on the laptop's integrated GPU, and compared its output with the sensor depth
+after a per-frame scale-and-shift fit (fitting on 200 random valid pixels gives the same result as fitting on all pixels,
+so a sparse SLAM map would be enough to scale it).</p>
+<table><tr><th class=l>Sequence</th><th>Frames</th><th>AbsRel</th><th>RMSE (m)</th><th>&delta;&lt;1.25</th></tr>
+<tr><td class=l>bonn/balloon</td><td>44</td><td>0.056</td><td>0.20</td><td>0.973</td></tr>
+<tr><td class=l>bonn/crowd</td><td>93</td><td>0.066</td><td>0.23</td><td>0.969</td></tr>
+<tr><td class=l>fr3/walking_xyz</td><td>83</td><td>0.146</td><td>1.26</td><td>0.876</td></tr></table>
+<div class='cap'>Table 6. Depth Anything V2-Small (input 364&times;490, fp16, integrated GPU) against sensor depth after
+per-frame scale-and-shift alignment. Evaluated on a subset of frames of each sequence (<code>results/depth/</code>).</div>
+<p>On Bonn the relative error is about 6&nbsp;%, good enough to decide whether a person is in front of a virtual object
+about 1&nbsp;m away. On <i>walking_xyz</i> it is much worse, mainly because of the far background and of frames where
+one affine fit cannot cover both near and far parts (AbsRel up to 0.42). Speed is the larger problem: 341&nbsp;ms per
+frame at 364&times;490 (86&nbsp;ms at 266&times;350), 2.3&nbsp;s on the CPU, and INT8 quantisation was slower still
+on this GPU. These timings were taken on battery and are pessimistic, but even several times faster the model would
+not run at camera rate alongside the tracker, so we keep sensor depth for the AR layer and leave monocular operation
+as future work.</p>
