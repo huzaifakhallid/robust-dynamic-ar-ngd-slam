@@ -1,0 +1,340 @@
+diff --git a/Examples/RGB-D/rgbd_tum.cc b/Examples/RGB-D/rgbd_tum.cc
+index 845f7b1..ac95bb2 100644
+--- a/Examples/RGB-D/rgbd_tum.cc
++++ b/Examples/RGB-D/rgbd_tum.cc
+@@ -17,6 +17,19 @@
+ */
+ 
+ #include<iostream>
++#include <execinfo.h> // [improved:robustness-v3.1] F10
++#include <csignal>
++#include <cstdio>
++#include <unistd.h>
++static void CrashReporter(int sig)
++{
++    void* frames[64];
++    const int n = backtrace(frames, 64);
++    std::fprintf(stderr, "\n[crash] signal %d, backtrace:\n", sig);
++    backtrace_symbols_fd(frames, n, STDERR_FILENO);
++    std::signal(sig, SIG_DFL);
++    std::raise(sig);
++}
+ #include<algorithm>
+ #include<fstream>
+ #include<chrono>
+@@ -59,6 +72,7 @@ int main(int argc, char **argv)
+     }
+ 
+     // Create SLAM system. It initializes all system threads and gets ready to process frames.
++    std::signal(SIGSEGV, CrashReporter); std::signal(SIGABRT, CrashReporter); // [improved:robustness-v3.1] F10
+     const char* envViewer = getenv("NGD_VIEWER"); bool useViewer = !(envViewer && string(envViewer) == "0"); // project patch: NGD_VIEWER=0 disables the viewer
+     ORB_SLAM3::System SLAM(argv[1],argv[2],ORB_SLAM3::System::RGBD,useViewer);
+     float imageScale = SLAM.GetImageScale();
+diff --git a/include/Tracking.h b/include/Tracking.h
+index cd028b1..09ed540 100644
+--- a/include/Tracking.h
++++ b/include/Tracking.h
+@@ -175,6 +175,8 @@ public:
+     // --------- For Optical Method ---------
+     bool mbStartOpticalFlow = false;
+     bool mbNeedKF = false;
++    bool mbLocalRecovery = false; // [improved:lost-recovery-v2] F6
++    int mnLKFailures = 0; // [improved:tracking-loss-fix] F5
+     int mFrameNum = 1;
+     double mTotalTrackTime = 0.0;
+     Frame mLastFrameLK;
+diff --git a/src/ORBmatcher.cc b/src/ORBmatcher.cc
+index 1d6cecb..df475fe 100644
+--- a/src/ORBmatcher.cc
++++ b/src/ORBmatcher.cc
+@@ -2030,6 +2030,12 @@ namespace ORB_SLAM3
+             }
+         }
+ 
++        if (lastKeyPoints.empty() || LastImg.empty() || CurrImg.empty()) // [improved:tracking-loss-fix] F1
++        {
++            CurrentFrame.N = 0;
++            return 0;
++        }
++
+         if (LastImg.channels() > 1)
+             cv::cvtColor(LastImg, LastImg, cv::COLOR_BGR2GRAY);
+ 
+@@ -2042,7 +2048,10 @@ namespace ORB_SLAM3
+         // Remove points without match
+         for (size_t i = 0; i < currKeyPoints.size(); i++)
+         {
+-            if (status[i] && imMask.at<uchar>(currKeyPoints[i].y, currKeyPoints[i].x) == 0)
++            const cv::Point2f& p = currKeyPoints[i]; // [improved:tracking-loss-fix] F2
++            if (!status[i] || p.x < 0 || p.y < 0 || p.x >= imMask.cols - 1 || p.y >= imMask.rows - 1)
++                continue;
++            if (imMask.at<uchar>(cvRound(p.y), cvRound(p.x)) == 0)
+             {
+                 cv::KeyPoint kp(currKeyPoints[i], 1.0f);
+                 CurrentFrame.mvKeysUn.push_back(kp);
+diff --git a/src/Sim3Solver.cc b/src/Sim3Solver.cc
+index b8d3abf..55cf24d 100644
+--- a/src/Sim3Solver.cc
++++ b/src/Sim3Solver.cc
+@@ -364,8 +364,14 @@ void Sim3Solver::ComputeSim3(Eigen::Matrix3f &P1, Eigen::Matrix3f &P2)
+     // Rotation angle. sin is the norm of the imaginary part, cos is the real part
+     double ang=atan2(vec.norm(),evec(0,maxIndex));
+ 
+-    vec = 2*ang*vec/vec.norm(); //Angle-axis representation. quaternion angle is the half
+-    mR12i = Sophus::SO3f::exp(vec).matrix();
++    const float vnorm = vec.norm(); // [improved:robustness-v3.2] F11
++    if(!std::isfinite(vnorm) || !std::isfinite(ang) || vnorm < 1e-8f)
++        mR12i.setIdentity();      // zero / undefined rotation: avoid 0/0 -> NaN -> Sophus abort
++    else
++    {
++        vec = 2*ang*vec/vnorm; //Angle-axis representation. quaternion angle is the half
++        mR12i = Sophus::SO3f::exp(vec).matrix();
++    }
+ 
+     // Step 5: Rotate set 2
+     Eigen::Matrix3f P3 = mR12i*Pr2;
+diff --git a/src/Tracking.cc b/src/Tracking.cc
+index 4b6fea0..b1746d9 100644
+--- a/src/Tracking.cc
++++ b/src/Tracking.cc
+@@ -42,6 +42,15 @@ using namespace std;
+ namespace ORB_SLAM3
+ {
+ 
++// [improved:lost-recovery-v2] run-time ablation switches (unset -> default)
++static bool ImprovedFlag(const char* name, bool def)
++{
++    const char* v = std::getenv(name);
++    return v ? std::string(v) != "0" : def;
++}
++static const bool gLostLocal = ImprovedFlag("NGD_LOST_LOCAL", true);
++static const bool gLostHold  = ImprovedFlag("NGD_LOST_HOLD", true);
++
+ 
+ Tracking::Tracking(System *pSys, ORBVocabulary* pVoc, FrameDrawer *pFrameDrawer, MapDrawer *pMapDrawer, Atlas *pAtlas, KeyFrameDatabase* pKFDB, const string &strSettingPath, const int sensor, Settings* settings, const string &_nameSeq):
+     mState(NO_IMAGES_YET), mSensor(sensor), mTrackedFr(0), mbStep(false),
+@@ -1604,6 +1613,7 @@ Sophus::SE3f Tracking::GrabImageRGBD(const cv::Mat &imRGB, const cv::Mat &imD, c
+         cv::imwrite(fn, mImMask * 255);
+     }
+ 
++    bool bLKFailed = false; // [improved:tracking-loss-fix] F5
+     // Static Tracking
+     if(mbStartOpticalFlow)
+     {
+@@ -1611,10 +1621,18 @@ Sophus::SE3f Tracking::GrabImageRGBD(const cv::Mat &imRGB, const cv::Mat &imD, c
+         mCurrentFrame = Frame(mbStartOpticalFlow);
+         mCurrentFrame.mTimeStamp = timestamp;
+ 
+-        TrackWithOpticalFlow();
++        bLKFailed = !TrackWithOpticalFlow();
++        if(bLKFailed) // [improved:tracking-loss-fix] F5
++        {
++            mnLKFailures++;
++            std::cout << "[improved] optical-flow tracking failed -> forcing ORB tracking (" << mnLKFailures << ")" << std::endl;
++            // [improved:lost-recovery-v2] F7: hold last pose (default) or v1 constant-velocity guess
++            mCurrentFrame.SetPose(gLostHold ? mLastFrameLK.GetPose() : mVelocityLK * mLastFrameLK.GetPose());
++        }
+     }
+ 
+     if(!RGBDInitialized) mbNeedKF = true;
++    else if(bLKFailed) mbNeedKF = true;
+     else if(RGBDInitialized) mbNeedKF = NeedNewKeyFrame();
+ 
+     // Keyframe Tracking
+@@ -2102,8 +2120,19 @@ void Tracking::Track()
+                     }
+                     else
+                     {
+-                        // Relocalization
+-                        bOK = Relocalization();
++                        // [improved:lost-recovery-v2] F6: local recovery first, then global relocalisation
++                        const Sophus::SE3f TcwHeld = mCurrentFrame.GetPose();
++                        bOK = false;
++                        mbLocalRecovery = false;
++                        if(gLostLocal && mpReferenceKF)
++                        {
++                            bOK = TrackReferenceKeyFrame();
++                            if(!bOK) { mCurrentFrame.SetPose(TcwHeld); bOK = TrackWithMotionModel(); }
++                            mbLocalRecovery = bOK;
++                        }
++                        if(!bOK) { mCurrentFrame.SetPose(TcwHeld); bOK = Relocalization(); }
++                        if(!bOK) mCurrentFrame.SetPose(TcwHeld);
++                        if(bOK) std::cout << "[improved] recovered (" << (mbLocalRecovery ? "local" : "relocalisation") << ") at frame " << mCurrentFrame.mnId << std::endl;
+                         //std::cout << "mCurrentFrame.mTimeStamp:" << to_string(mCurrentFrame.mTimeStamp) << std::endl;
+                         //std::cout << "mTimeStampLost:" << to_string(mTimeStampLost) << std::endl;
+                         if(mCurrentFrame.mTimeStamp-mTimeStampLost>3.0f && !bOK)
+@@ -3244,6 +3273,12 @@ bool Tracking::TrackLocalMap()
+     if(mCurrentFrame.mnId<mnLastRelocFrameId+mMaxFrames && mnMatchesInliers<50)
+         return false;
+ 
++    if(mbLocalRecovery && mState==RECENTLY_LOST) // [improved:lost-recovery-v2] F6
++    {
++        mbLocalRecovery = false;
++        return mnMatchesInliers >= 30;
++    }
++
+     if((mnMatchesInliers>10)&&(mState==RECENTLY_LOST))
+         return true;
+ 
+@@ -4320,7 +4355,9 @@ void Tracking::PredictCurrentMask()
+         {
+             if(status[j]) 
+             {
+-                float depth = mImDepth2.at<float>(currDynaPoints[j].y, currDynaPoints[j].x);
++                const cv::Point2f& p = currDynaPoints[j]; // [improved:tracking-loss-fix] F3
++                const bool inside = p.x >= 0 && p.y >= 0 && p.x < mImDepth2.cols - 1 && p.y < mImDepth2.rows - 1;
++                float depth = inside ? mImDepth2.at<float>(cvRound(p.y), cvRound(p.x)) : 0.f;
+                 if (depth >= 0.05) trackedDynaPoints.push_back(cv::Point3f(currDynaPoints[j].x, currDynaPoints[j].y, depth));
+             }
+         }
+@@ -4343,12 +4380,13 @@ void Tracking::ComputePixelPotential(int& potential, const cv::Point2f& pixel, c
+             pixel.y + offset.y < 0 || pixel.y + offset.y >= imGray.rows)
+         {
+             potential = -1;
++            return; // [improved:tracking-loss-fix] F4
+         }
+     }
+     potential = 0;
+ 
+     int centerIntensity = (int)imGray.at<uchar>(pixel.y, pixel.x);
+-    int isBrighter, isDarker;
++    int isBrighter = 0, isDarker = 0;
+     int brightLowerBound = -1;
+     int darkLowerBound = -1;
+ 
+@@ -4524,7 +4562,9 @@ void Tracking::CreateMaskFromClusters(const std::map<int, std::vector<cv::Point3
+                 minY = std::min(minY, pt.y);
+                 maxY = std::max(maxY, pt.y);
+ 
+-                float depth = mImDepth2.at<float>(pt.y, pt.x);
++                const int px = cvRound(pt.x), py = cvRound(pt.y); // [improved:robustness-v3.1] F9
++                if(px < 0 || py < 0 || px >= mImDepth2.cols || py >= mImDepth2.rows) continue;
++                float depth = mImDepth2.at<float>(py, px);
+                 if(depth >= 0.05) pointsDepth.push_back(depth);
+             }
+ 
+@@ -4552,6 +4592,7 @@ void Tracking::CreateMaskFromClusters(const std::map<int, std::vector<cv::Point3
+         }
+         else continue;
+ 
++        if(pointsDepth.empty()) continue; // [improved:robustness-v3.1] F8
+         std::sort(pointsDepth.begin(), pointsDepth.end());
+         float value = pointsDepth[pointsDepth.size() / 2];
+         // float sum = std::accumulate(pointsDepth.begin(), pointsDepth.end(), 0.0);
+diff --git a/src/YOLO.cc b/src/YOLO.cc
+index 71c3590..8d07a53 100644
+--- a/src/YOLO.cc
++++ b/src/YOLO.cc
+@@ -1,8 +1,103 @@
+ #include "YOLO.h"
++#include <algorithm>
++#include <cmath>
++#include <cstdlib>
+ 
+ namespace ORB_SLAM3
+ {
+ 
++// [improved:attached-objects-v3]
++static const bool gExpandAttached = []{ const char* v = std::getenv("NGD_EXPAND"); return v ? std::string(v) != "0" : true; }();
++
++static float MedianOf(std::vector<float>& v)
++{
++    const size_t n = v.size() / 2;
++    std::nth_element(v.begin(), v.begin() + n, v.end());
++    return v[n];
++}
++
++static cv::Mat ExpandAttachedObjects(const cv::Mat& seedMask, const cv::Mat& depthIn)
++{
++    const float edgeAbs = 0.04f, edgeRel = 0.03f, maxAreaFrac = 0.25f, maxBehind = 0.30f;
++    const int touchPx = 40, minAreaPx = 400, seedDilate = 5;
++
++    cv::Mat seed = seedMask > 0;                                   // 0/255
++    if (cv::countNonZero(seed) == 0) return seedMask.clone();
++
++    cv::Mat depth;
++    depthIn.convertTo(depth, CV_32F);
++    cv::Mat med;
++    cv::medianBlur(depth, med, 5);
++    med.copyTo(depth, depth < 0.05f);                              // fill sensor speckle
++
++    const int R = depth.rows, C = depth.cols;
++    cv::Mat edge = cv::Mat::zeros(R, C, CV_8U);
++    const int off[4][2] = {{0, 1}, {1, 0}, {1, 1}, {1, -1}};
++    for (int y = 0; y < R; ++y)
++    {
++        const float* dr = depth.ptr<float>(y);
++        for (int x = 0; x < C; ++x)
++        {
++            const float d = dr[x];
++            if (d < 0.05f) { edge.at<uchar>(y, x) = 1; continue; }
++            const float thr = std::max(edgeAbs, edgeRel * d);
++            for (const auto& o : off)
++            {
++                const int ny = y + o[0], nx = x + o[1];
++                if (ny < 0 || ny >= R || nx < 0 || nx >= C) continue;
++                const float q = depth.at<float>(ny, nx);
++                if (q < 0.05f || std::fabs(d - q) > thr) { edge.at<uchar>(y, x) = 1; edge.at<uchar>(ny, nx) = 1; }
++            }
++        }
++    }
++    edge.row(0).setTo(1); edge.row(R - 1).setTo(1); edge.col(0).setTo(1); edge.col(C - 1).setTo(1);
++
++    cv::Mat labels, stats, centroids;
++    const int n = cv::connectedComponentsWithStats(edge == 0, labels, stats, centroids, 4, CV_32S);
++
++    cv::Mat seedD;
++    cv::dilate(seed, seedD, cv::getStructuringElement(cv::MORPH_RECT, cv::Size(2 * seedDilate + 1, 2 * seedDilate + 1)));
++
++    std::vector<int> touch(n, 0), added(n, 0);
++    std::vector<float> seedDepths;
++    for (int y = 0; y < R; ++y)
++        for (int x = 0; x < C; ++x)
++        {
++            const int l = labels.at<int>(y, x);
++            if (seedD.at<uchar>(y, x)) touch[l]++;
++            if (seed.at<uchar>(y, x)) { const float d = depthIn.at<float>(y, x); if (d >= 0.05f) seedDepths.push_back(d); }
++            else added[l]++;
++        }
++    if (seedDepths.empty()) return seedMask.clone();
++    const float seedDepth = MedianOf(seedDepths);
++
++    std::vector<char> cand(n, 0);
++    const int maxAdded = static_cast<int>(maxAreaFrac * R * C);
++    for (int l = 1; l < n; ++l)
++        cand[l] = touch[l] >= touchPx && added[l] >= minAreaPx && added[l] <= maxAdded;
++
++    std::vector<std::vector<float>> compDepths(n);
++    for (int y = 0; y < R; ++y)
++        for (int x = 0; x < C; ++x)
++        {
++            const int l = labels.at<int>(y, x);
++            if (cand[l] && !seed.at<uchar>(y, x)) compDepths[l].push_back(depth.at<float>(y, x));
++        }
++
++    cv::Mat out = seed.clone();
++    std::vector<char> accept(n, 0);
++    for (int l = 1; l < n; ++l)
++        if (cand[l] && !compDepths[l].empty() && MedianOf(compDepths[l]) <= seedDepth + maxBehind) accept[l] = 1;
++    for (int y = 0; y < R; ++y)
++        for (int x = 0; x < C; ++x)
++            if (accept[labels.at<int>(y, x)]) out.at<uchar>(y, x) = 255;
++
++    cv::morphologyEx(out, out, cv::MORPH_CLOSE, cv::getStructuringElement(cv::MORPH_RECT, cv::Size(7, 7)));
++    cv::Mat binary = out > 0, result;
++    binary.convertTo(result, CV_8U, 1.0 / 255.0);                  // back to NGD's 0/1 mask
++    return result;
++}
++
+ 	YOLO::YOLO(const float confThresholdIn, const float nmsThresholdIn, const int inpWidthIn, const int inpHeightIn,
+            	   const std::string& classesFileIn, const std::string& modelConfigurationIn, const std::string& modelWeightsIn, const std::string& netnameIn):
+ 		   confThreshold(confThresholdIn), nmsThreshold(nmsThresholdIn), inpWidth(inpWidthIn), inpHeight(inpHeightIn),
+@@ -152,6 +247,8 @@ namespace ORB_SLAM3
+ 			}
+ 		}
+ 
++		if (gExpandAttached) globalMask = ExpandAttachedObjects(globalMask, imDepth); // [improved:attached-objects-v3]
++
+ 		int dilationSize = 3;
+ 		cv::Mat dilationElement = cv::getStructuringElement(cv::MORPH_RECT, cv::Size(2 * dilationSize + 1, 2 * dilationSize + 1), cv::Point(dilationSize, dilationSize));
+ 		cv::dilate(globalMask, globalMask, dilationElement);
