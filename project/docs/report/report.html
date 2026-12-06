@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Robust Dynamic-Scene AR on CPU-only Hardware: Failure Analysis and Repair of NGD-SLAM</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 10.5pt; line-height: 1.38; color: #111; }
+  h1 { font-size: 17pt; text-align: center; margin: 0 0 4px 0; line-height: 1.2; }
+  .authors { text-align: center; font-size: 10.5pt; margin-bottom: 2px; }
+  .affil { text-align: center; font-size: 9.5pt; color: #444; margin-bottom: 14px; }
+  h2 { font-size: 12.5pt; margin: 16px 0 5px 0; border-bottom: 1px solid #999; padding-bottom: 2px; }
+  h3 { font-size: 11pt; margin: 10px 0 3px 0; }
+  p { margin: 4px 0 6px 0; text-align: justify; }
+  .abstract { border: 1px solid #bbb; background: #f6f6f6; padding: 8px 12px; margin: 8px 0 12px 0; }
+  table { border-collapse: collapse; margin: 6px auto 4px auto; font-size: 9pt; }
+  th, td { border: 1px solid #999; padding: 2px 6px; text-align: center; }
+  th { background: #eaeaea; }
+  td.l, th.l { text-align: left; }
+  .cap { font-size: 9pt; color: #333; text-align: center; margin: 2px 8px 10px 8px; }
+  figure { margin: 8px 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; }
+  table { page-break-inside: avoid; }
+  table.main { font-size: 8.5pt; } table.main td { white-space: nowrap; padding-left: 4px; padding-right: 4px; }
+  code { font-family: Consolas, monospace; font-size: 9pt; }
+  .refs p { text-align: left; font-size: 9.2pt; margin: 2px 0; padding-left: 22px; text-indent: -22px; }
+  .good { color: #1d6b3a; font-weight: bold; }
+  .bad { color: #a12b2b; font-weight: bold; }
+  ul { margin: 3px 0 6px 0; padding-left: 20px; }
+  li { margin: 1px 0; }
+</style>
+</head>
+<body>
+
+<h1>Robust Dynamic-Scene AR on CPU-only Hardware:<br>Failure Analysis and Repair of NGD-SLAM</h1>
+<div class="authors">Muhammad Huzaifa Khalid (23i-2508) &nbsp;&middot;&nbsp; Ismail Kashif (23l-2549) &nbsp;&middot;&nbsp; Saneed Ullah (23i-2568)</div>
+<div class="affil">Computer Vision (Fall 2026), Department of AI &amp; Data Science, FAST NUCES</div>
+
+<div class="abstract"><b>Abstract.</b>
+Augmented reality (AR) in everyday scenes needs a camera pose that stays correct while people and
+objects move, on hardware without a discrete GPU. We take NGD-SLAM, a recent CPU-only dynamic RGB-D
+SLAM system, as our baseline and reproduce it on TUM RGB-D and Bonn RGB-D Dynamic (13 sequences,
+5 runs each). The reproduction matches the published accuracy, but a systematic evaluation, including
+a stress-test subset with controlled illumination, noise, blur, resolution, compression and
+frame-rate perturbations, exposes failures the paper does not report: the system aborts after
+tracking loss (4 of 5 runs on <i>walking_rpy</i>), crashes randomly from out-of-bounds memory
+access and a NaN in loop closing, and fails catastrophically (18&ndash;33&nbsp;cm ATE) when a person
+carries a large object in front of the camera, because only the class "person" is masked. We
+diagnose each failure to its root cause and introduce (i) a tracking-loss recovery path with pose
+hold and local relocalisation, (ii) a class-agnostic, depth-based expansion of the dynamic mask to
+objects attached to a detected person, and (iii) memory-safety and numerical fixes. Over the same
+65 runs the improved system reduces crashes from 6 to 2 and catastrophic
+runs from 3 to 0, and lowers the ATE on the carried-object sequence from
+17.0 to 2.1&nbsp;cm without degrading the standard sequences; the two remaining
+crashes share one newly identified cause. On top of
+the tracker we build an AR layer with depth-tested occlusion, lighting adaptation and a jump absorber,
+and measure AR registration error against ground truth.
+</div>
+
+<h2>1. Introduction and problem definition</h2>
+<p>An AR system places virtual content in a real scene and must keep it fixed to the world while the
+camera moves. Doing this requires the camera pose in every frame (visual SLAM), the depth of the
+scene for occlusion, and robustness to things that move: people, objects they carry, doors.
+Classical SLAM assumes a static world. Moving objects corrupt the pose, so the virtual object drifts
+or jumps. Recent dynamic SLAM methods remove moving parts with semantic segmentation, but most of them
+need a desktop GPU, which edge devices such as phones and laptops with integrated graphics do not have.</p>
+<p><b>Problem.</b> Given an RGB-D stream on CPU-only hardware, estimate a camera pose that is accurate
+and, above all, <i>never fails silently or crashes</i> in dynamic scenes, and use it to render
+virtual content that is correctly occluded and does not jitter. We study where an existing
+CPU-only method breaks, why it breaks, and how to fix it, and we quantify the effect on pose accuracy,
+robustness and AR registration.</p>
+<p><b>Contributions.</b> (1) A reproduction of NGD-SLAM over 65 runs with per-run statistics. (2) A
+systematic failure analysis with a deterministic stress-test generator and root-cause diagnosis of
+three crash types and one catastrophic accuracy failure. (3) Fixes: tracking-loss recovery,
+class-agnostic attached-object masking, memory-safety and numerical guards, each with ablations.
+(4) An AR layer and a ground-truth-based AR registration metric (pixel error and jitter).</p>
+
+<h2>2. Literature review</h2>
+<p><b>Feature-based SLAM.</b> ORB-SLAM2 [2] and ORB-SLAM3 [3] track ORB features [4] against a local
+map, insert keyframes, optimise poses with bundle adjustment and close loops with a bag-of-words place
+recogniser. They are accurate in static scenes but treat everything as static: features on moving
+people become outliers only if they are a minority.</p>
+<p><b>Dynamic SLAM with semantics.</b> DS-SLAM [5] combines SegNet segmentation with a motion-consistency
+check, DynaSLAM [6] uses Mask R-CNN plus multi-view geometry to remove dynamic pixels, and Detect-SLAM
+[7] propagates detections between keyframes. These systems are robust but rely on heavy networks;
+DynaSLAM, for example, runs far below real time without a GPU. ReFusion [8] avoids semantics and
+detects dynamics from the residuals of a TSDF model, and introduced the Bonn dynamic dataset we use.</p>
+<p><b>Dynamic SLAM with 3D priors.</b> The paper originally approved for this project, Pi3MOS-SLAM by
+Zhong et&nbsp;al. [9] (CVPR 2026), uses a large feed-forward 3D reconstruction prior to segment moving
+objects and handles them very well, but needs a high-end NVIDIA GPU. Because our target is edge
+hardware (and our only hardware is a laptop with an Intel integrated GPU), we moved, with the course's
+open-ended remit, to a CPU-only baseline of the same problem class.</p>
+<p><b>NGD-SLAM (baseline).</b> Zhang, Bujanca and Luj&aacute;n [1] make dynamic SLAM real-time on a CPU
+by decoupling the expensive part: a lightweight detector (YOLO-fastest-xl, [10]) runs in its own thread
+on a subset of frames; its person mask is propagated to every frame with FAST corners, Lucas&ndash;Kanade
+optical flow [11] and DBSCAN clustering [12] on depth; non-keyframes are tracked with optical flow and
+PnP-RANSAC instead of ORB matching; and ORB-SLAM3 runs on keyframes. The paper reports accuracy on TUM
+and Bonn comparable to GPU-based methods while running in real time on a laptop CPU.</p>
+<p><b>Depth and AR.</b> Depth Anything V2 [13] is a monocular depth foundation model whose Small variant
+runs on edge accelerators; we use it to study occlusion without a depth sensor. For smooth AR rendering
+we evaluate the One-Euro filter [14], a standard adaptive low-pass filter for interactive tracking.
+We evaluate with the TUM benchmark [15] protocol (ATE/RPE after Umeyama alignment [16], computed with evo [17]).</p>
+
+<h2>3. Baseline methodology and system architecture</h2>
+<figure><img src="figures/architecture.png" style="width:96%">
+<div class="cap">Figure 1. Pipeline. Grey: NGD-SLAM baseline [1]. Green: our changes (F1&ndash;F11: robustness fixes;
+attached-object expansion; AR layer).</div></figure>
+<p>NGD-SLAM processes each RGB-D frame as follows. (a) The RGB image is handed to the detector thread,
+which returns, when ready, a person mask: pixels inside a detected person box (+30&nbsp;px) whose depth is
+within &plusmn;0.33&nbsp;m of the person's depth, largest connected component. (b) For frames without a fresh
+detection the last mask is propagated: FAST corners on the masked region are tracked with pyramidal LK,
+clustered by DBSCAN in image+depth space, and each cluster is turned back into a depth-bounded region.
+(c) If the frame is not a keyframe, the pose is estimated by LK tracking of map points from the previous
+frame (outside the mask) and PnP-RANSAC. (d) Otherwise ORB features outside the mask are extracted and
+ORB-SLAM3's tracking, local mapping and loop closing run as usual. We use the authors' code
+(GPL-3.0) unchanged for the baseline, apart from instrumentation that does not alter behaviour (a
+switch to run without the viewer, and an optional dump of the per-frame mask).</p>
+
+<h2>4. Dataset description</h2>
+<p>We evaluate on 13 public dynamic sequences: the four TUM fr3 <i>walking</i> sequences [15] and nine
+Bonn RGB-D Dynamic sequences [8] (9,736 RGB-D pairs, 5.6&nbsp;GB, all with motion-capture ground truth).
+Ten of them are those reported in the NGD-SLAM paper; we added <i>balloon</i>, <i>balloon2</i> and
+<i>placing_nonobstructing_box</i> because their moving objects are not people. All images are
+verified to decode and RGB/depth are associated by timestamp (&le;&nbsp;20&nbsp;ms). Known data issues
+(Bonn index files listing missing images; Bonn ground-truth jumps of up to 64&nbsp;cm per frame) are
+documented and handled as described in the dataset document (<code>docs/dataset.md</code>).</p>
+<p><b>Stress-test subset.</b> We wrote a deterministic generator that perturbs the RGB images of a
+sequence while keeping its depth and ground truth, so the effect of each condition is measured: under-
+and over-exposure, physically modelled low light (Poisson shot noise and read noise with auto-gain),
+flicker, a mid-sequence light switch, Gaussian noise, camera-shake motion blur, low resolution, heavy
+JPEG compression and frame dropping, each at three severities. The core set (severity 2) is generated
+for <i>walking_xyz</i>.</p>
+
+<h2>5. Failure analysis and limitation exploration</h2>
+<h3>5.1 Reproduction</h3>
+<table><tr><th>Sequence</th><th>Runs</th><th>Crashes</th><th>ATE RMSE (cm)</th><th>RPE RMSE (cm/frame)</th><th>Tracking (ms/frame)</th><th>Paper ATE (cm)</th></tr><tr><td class=l>bonn/balloon</td><td>5</td><td>0</td><td>2.93 ± 0.11</td><td>4.10 ± 0.07</td><td>34.0 ± 6.7</td><td>n/r</td></tr><tr><td class=l>bonn/balloon2</td><td>5</td><td>0</td><td>2.51 ± 0.10</td><td>3.36 ± 0.03</td><td>36.6 ± 7.6</td><td>n/r</td></tr><tr><td class=l>bonn/crowd</td><td>5</td><td>1</td><td>2.84 ± 0.32</td><td>2.42 ± 0.10</td><td>34.3 ± 8.2</td><td>2.4</td></tr><tr><td class=l>bonn/crowd2</td><td>5</td><td>0</td><td>2.22 ± 0.13</td><td>2.76 ± 0.06</td><td>35.8 ± 7.4</td><td>2.5</td></tr><tr><td class=l>bonn/moving_nonobstructing_box</td><td>5</td><td>0</td><td>2.62 ± 0.74</td><td>4.14 ± 0.25</td><td>27.4 ± 4.7</td><td>1.6</td></tr><tr><td class=l>bonn/moving_nonobstructing_box2</td><td>5</td><td>1</td><td>3.21 ± 0.17</td><td>6.78 ± 0.04</td><td>30.2 ± 6.1</td><td>3.6</td></tr><tr><td class=l>bonn/person_tracking</td><td>5</td><td>0</td><td>4.82 ± 0.32</td><td>7.55 ± 0.04</td><td>37.6 ± 12.7</td><td>4.6</td></tr><tr><td class=l>bonn/person_tracking2</td><td>5</td><td>0</td><td>6.49 ± 1.36</td><td>6.29 ± 0.04</td><td>38.4 ± 14.0</td><td>6.2</td></tr><tr><td class=l>bonn/placing_nonobstructing_box</td><td>5</td><td>0</td><td>16.98 ± 11.81</td><td>3.15 ± 0.40</td><td>28.4 ± 6.8</td><td>n/r</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>5</td><td>0</td><td>2.43 ± 0.09</td><td>1.27 ± 0.02</td><td>39.0 ± 7.2</td><td>2.4</td></tr><tr><td class=l>fr3/walking_rpy</td><td>5</td><td>4</td><td>3.34</td><td>1.89</td><td>34.4</td><td>3.4</td></tr><tr><td class=l>fr3/walking_static</td><td>5</td><td>0</td><td>0.75 ± 0.03</td><td>0.53 ± 0.02</td><td>40.1 ± 11.8</td><td>0.7</td></tr><tr><td class=l>fr3/walking_xyz</td><td>5</td><td>0</td><td>1.53 ± 0.03</td><td>1.12 ± 0.02</td><td>42.8 ± 12.9</td><td>1.5</td></tr></table><div class='cap'>Table 1. Baseline reproduction: 13 sequences &times; 5 runs (mean &plusmn; std over successful runs). Tracking times were measured with the laptop on battery and are not representative (see &sect;7).</div>
+<p>On the ten sequences reported in the paper our mean ATE is within 0.5&nbsp;cm of the published value
+on nine; the exception is <i>moving_nonobstructing_box</i> (2.62 vs 1.6&nbsp;cm, raised by one 4.1&nbsp;cm run;
+median 2.17&nbsp;cm). The reproduction is therefore faithful in accuracy. It is not faithful in
+<i>reliability</i>: six of 65 runs crashed, and on the unreported <i>placing_nonobstructing_box</i> three
+of five runs failed catastrophically.</p>
+
+<h3>5.2 Crash 1: abort after tracking loss</h3>
+<p>On <i>walking_rpy</i> the camera rotates fast around frame 160; motion blur leaves too few features and
+ORB local-map tracking fails (Fig.&nbsp;4). Four of five runs then aborted (exit 134) with an OpenCV assertion in
+<code>calcOpticalFlowPyrLK</code>. Root cause, from the code: after tracking loss the previous frame has no
+map points with &ge;&nbsp;3 observations, so <code>ORBmatcher::SearchByOpticalFlow</code> passes an
+<i>empty</i> point list to LK, which OpenCV rejects. In addition, the boolean returned by
+<code>TrackWithOpticalFlow()</code> is ignored, so the failure never triggers ORB tracking or relocalisation.
+The same abort occurred once on <i>crowd</i>.</p>
+
+<h3>5.3 Crash 2: random memory errors and a NaN in loop closing</h3>
+<p>Code review of every pixel access found unchecked reads outside the image: in
+<code>SearchByOpticalFlow</code> (LK points that leave the image index the mask), in <code>PredictCurrentMask</code>
+and <code>CreateMaskFromClusters</code> (depth reads at propagated points), and in <code>ComputePixelPotential</code>,
+whose bounds test is overwritten by the next statement and whose counters are uninitialised. A median
+is also taken of a possibly empty vector. These are undefined behaviour and appear as rare segmentation
+faults (exit 139). Separately, one baseline run aborted in the loop-closing thread: ORB-SLAM3's
+<code>Sim3Solver</code> converts a quaternion to angle-axis by dividing by the norm of its vector part, which
+is zero for a zero rotation or a degenerate sample, producing NaN that the Lie-group library rejects.</p>
+
+<h3>5.4 Catastrophic failure: objects that are not people</h3>
+<figure><img src="figures/placing_box_failure_frames.jpg" style="width:92%">
+<div class="cap">Figure 2. <i>placing_nonobstructing_box</i>, frames 150&ndash;350, RGB and depth. A person carries a
+large, textured box across the view (frames &asymp;240&ndash;290) and puts it down.</div></figure>
+<p>In three of five baseline runs on <i>placing_nonobstructing_box</i> the ATE is 18&ndash;33&nbsp;cm (the others:
+2.3 and 5.3). Aligning each trajectory on its first 50 frames shows that all runs agree until frame
+&asymp;245; the bad runs then make several 10&ndash;40&nbsp;cm pose jumps within frames 248&ndash;276 while the true
+camera moves less than 0.5&nbsp;cm per frame, and stay offset afterwards. The frames (Fig.&nbsp;2) show why:
+the detector only knows "person", and its mask is limited to the person's box and depth band, so the box
+the person carries, which is closer to the camera and extends far outside the person's box, is only
+partly masked. Its labels and tape produce many strong features that move with the person, and when
+they outnumber the background features the tracker follows the box. The same limitation appears
+harmlessly on <i>balloon</i> (the balloon is never masked but is small) and on
+<i>moving_nonobstructing_box</i> (pushed box, not masked).</p>
+<figure><img src="figures/expansion_placing_box.jpg" style="width:96%">
+<div class="cap">Figure 3. Mask used by NGD-SLAM (red) vs our attached-object expansion (green) on the same frames.
+Frame 230: the box enters before the person is visible (not recoverable without a detection).
+Frames 300&ndash;350: the box has been put down and is static; it is correctly left unmasked.</div></figure>
+
+<h3>5.5 Stress tests</h3>
+<table><tr><th class=l>Variant (severity 2)</th><th>ATE (cm)</th><th>vs clean</th></tr><tr><td class=l>clean</td><td>1.59</td><td>&ndash;</td></tr><tr><td class=l>dark_2</td><td colspan=2>crashed (segmentation fault)</td></tr><tr><td class=l>blur_2</td><td>2.35</td><td>+48&nbsp;%</td></tr><tr><td class=l>noise_2</td><td>1.79</td><td>+13&nbsp;%</td></tr><tr><td class=l>lowlight_2</td><td>1.70</td><td>+7&nbsp;%</td></tr><tr><td class=l>lowres_2</td><td>1.68</td><td>+6&nbsp;%</td></tr><tr><td class=l>jpeg_2</td><td>1.51</td><td>-5&nbsp;%</td></tr><tr><td class=l>lightswitch_2</td><td>1.50</td><td>-5&nbsp;%</td></tr><tr><td class=l>framedrop_2</td><td>1.48</td><td>-6&nbsp;%</td></tr></table><div class='cap'>Table 2. Baseline on the stress-test core set of <i>walking_xyz</i> (one run each). Run-to-run variation of the clean sequence is &plusmn;2&nbsp;% (1.53 &plusmn; 0.03&nbsp;cm over 5 runs).</div>
+<p>Motion blur is the only perturbation with a clear effect (+48&nbsp;% ATE), followed by noise (+13&nbsp;%);
+low light, low resolution, compression, illumination changes and a three-fold lower frame rate stay
+within run-to-run variation (&plusmn;7&nbsp;%). Blur matters because both the FAST/LK front-end and ORB
+need sharp corners; it is also what triggers the tracking loss on <i>walking_rpy</i>. The dark variant
+crashed with a segmentation fault, which we attribute to the random memory errors of &sect;5.3 rather
+than to darkness (single run).</p>
+
+<h3>5.6 Mask quality</h3>
+<p>Dumping the per-frame masks (instrumentation patch) shows further limitations that do not cause
+failures on these sequences but matter for AR occlusion: masks are blocky and include floor near the
+feet, lag behind fast motion at the image border, and persist for a few frames after a person leaves
+("ghost" masks).</p>
+
+<h2>6. Proposed solution and system improvement</h2>
+<h3>6.1 Surviving tracking loss (F1&ndash;F7)</h3>
+<p><b>F1</b> returns "no matches" instead of calling LK on an empty list; <b>F2&ndash;F4</b> add the missing
+bounds checks. <b>F5</b> uses the return value of <code>TrackWithOpticalFlow()</code>: on failure the frame
+is processed as a keyframe with ORB features, so ORB-SLAM3's recovery logic runs. With only these changes
+(v1) the system never crashes, but the error during the loss window grows to over 1&nbsp;m (Fig.&nbsp;4):
+while lost, the recorded pose is a constant-velocity extrapolation of a fast rotation, and ORB-SLAM3 in
+RGB-D mode only attempts global bag-of-words relocalisation, which keeps failing on blurred frames.
+<b>F6</b> therefore first attempts <i>local</i> recovery against the current reference keyframe and the
+last frame, and only then global relocalisation; to avoid false recoveries a locally recovered pose must
+be supported by &ge;&nbsp;30 inliers in the local map (ORB-SLAM3 accepts 10 while lost). <b>F7</b> holds the
+last pose while lost instead of extrapolating. For AR, a virtual object that pauses for a second is far
+better than one that flies away. Both are run-time switches, so they can be ablated without rebuilding.</p>
+<figure><img src="figures/rpy_error_timeline.png" style="width:90%">
+<div class="cap">Figure 4. Per-frame error on <i>walking_rpy</i>, all runs. The baseline line is visible only up to the
+end of its single surviving run. v1 survives but drifts up to 1.5&nbsp;m while lost; v2 limits the error.</div></figure>
+
+<h3>6.2 Class-agnostic attached-object masking</h3>
+<p>Instead of adding object classes to the detector (which would not cover arbitrary objects and would cost
+detector time), we use the depth image. We mark depth discontinuities (a neighbour differs by more than
+max(4&nbsp;cm, 3&nbsp;% of depth); isolated invalid pixels are first filled by a 5&times;5 median), split
+the image into connected smooth surfaces, and add a surface to the dynamic mask if it (a) touches the
+dilated person mask on &ge;&nbsp;40 pixels, i.e. the object is in physical contact with the person without
+a depth step, (b) adds between 400 pixels and 25&nbsp;% of the image outside the person mask, which
+rejects floor and walls, and (c) has a median depth at most 0.30&nbsp;m behind the person, which rejects the
+background. The person's own surface may be large; only the area it would <i>add</i> is limited. A
+morphological closing removes the seams. The expansion runs inside the detector thread, off the
+tracking critical path, and NGD-SLAM's propagation then carries the expanded region to the following
+frames. It was prototyped in Python (<code>improved/masking/attached_objects.py</code>) and ported line by line to C++.</p>
+
+<h3>6.3 Memory safety and numerics (F8&ndash;F11)</h3>
+<p>The attached-object masks gave NGD-SLAM's propagation more and larger clusters, which made the
+latent errors of &sect;5.3 more frequent (4 segmentation faults in 65 runs of v3). <b>F8</b> skips
+clusters without valid depth instead of indexing an empty vector, <b>F9</b> bounds-checks the depth read
+during propagation, and <b>F10</b> installs a crash reporter that prints a backtrace, which located the
+remaining abort in <code>Sim3Solver</code>. <b>F11</b> treats a zero or non-finite rotation vector as the
+identity rotation instead of dividing by zero.</p>
+
+<h3>6.4 AR layer</h3>
+<p>The virtual object is anchored on a plane fitted by RANSAC to the depth around a chosen pixel, so it
+rests on the floor or a table. Each frame it is rasterised with a z-buffer using the SLAM pose, and every
+pixel is tested against the real (hole-filled) depth so that people and furniture in front of it hide
+it. Lighting is adapted with a global estimate from the static background (luminance gain and grey-world
+colour cast), and a soft contact shadow grounds the object. A <b>jump absorber</b> detects pose changes
+that a hand-held camera cannot make in 1/30&nbsp;s (more than 8&nbsp;cm or 8&deg;; the TUM ground truth never
+exceeds 3.5&nbsp;cm / 4.8&deg;), keeps the rendered pose and eases the correction out over a few frames.
+Normal motion passes through without lag.</p>
+
+<h2>7. Implementation details</h2>
+<p>All experiments run on an Intel Core i5-1235U laptop (10 cores, Iris Xe integrated GPU, no NVIDIA
+GPU), 16&nbsp;GB RAM, Windows 11 with WSL2 Ubuntu 22.04 (7&nbsp;GB assigned). NGD-SLAM is built from the
+authors' repository with OpenCV 4.5.4 and Pangolin 0.8. The baseline and the improved system are two
+separate builds; the improved one is the baseline plus our patches (<code>improved/patches/</code>), with
+every step tagged in git (v1, v2, v3, v3.1, v3.2). Each configuration is run 5 times on every sequence
+because the detector thread makes runs non-deterministic; we report mean &plusmn; standard deviation and
+every individual run. ATE/RPE use evo [17] with SE(3) alignment. Depth Anything V2-Small runs through
+ONNX on OpenVINO. The AR layer and all evaluation code are Python (NumPy, OpenCV, SciPy). Timing figures
+reported here were measured with the laptop on battery and with the power governor throttling the CPU and GPU; they are indicative only and
+are not used for any conclusion about real-time performance.</p>
+<p><b>Demo application.</b> <code>ar_viewer/demo_app.py</code> is an interactive application that starts the baseline and the improved build side by side on a sequence and renders the AR layer on each tracker's live pose (a small instrumentation of the example program prints every pose as it is computed and does not change tracking). It also replays the recorded evaluation runs with the pose error against ground truth, toggles occlusion, lighting, shadow and the jump absorber at run time, and has a phone-camera mode: a static Galaxy S23 streams over Wi-Fi, Depth Anything provides depth on the integrated GPU, and people walking in front of the virtual object occlude it.</p>
+
+<h2>8. Experiments, comparative evaluation and results</h2>
+<h3>8.1 Robustness and accuracy over all sequences</h3>
+<table class=main><tr><th class=l rowspan=2>Sequence</th><th rowspan=2>Paper</th><th colspan=2>Baseline</th><th colspan=2>v2 (recovery)</th><th colspan=2>Final</th></tr><tr><th>ATE (cm)</th><th>crash / cat.</th><th>ATE (cm)</th><th>crash / cat.</th><th>ATE (cm)</th><th>crash / cat.</th></tr><tr><td class=l>bonn/balloon</td><td>n/r</td><td>2.93 &plusmn; 0.11</td><td>0 / 0</td><td>2.86 &plusmn; 0.19</td><td>0 / 0</td><td>2.89 &plusmn; 0.17</td><td>0 / 0</td></tr><tr><td class=l>bonn/balloon2</td><td>n/r</td><td>2.51 &plusmn; 0.10</td><td>0 / 0</td><td>2.54 &plusmn; 0.11</td><td>0 / 0</td><td>2.57 &plusmn; 0.04</td><td>0 / 0</td></tr><tr><td class=l>bonn/crowd</td><td>2.4</td><td>2.84 &plusmn; 0.32</td><td class=bad>1 / 0</td><td>2.06 &plusmn; 0.12</td><td>0 / 0</td><td>2.08 &plusmn; 0.19</td><td>0 / 0</td></tr><tr><td class=l>bonn/crowd2</td><td>2.5</td><td>2.22 &plusmn; 0.13</td><td>0 / 0</td><td>2.18 &plusmn; 0.14</td><td>0 / 0</td><td>2.18 &plusmn; 0.14</td><td>0 / 0</td></tr><tr><td class=l>bonn/moving_nonobstructing_box</td><td>1.6</td><td>2.62 &plusmn; 0.74</td><td>0 / 0</td><td>2.46 &plusmn; 0.67</td><td>0 / 0</td><td>2.19 &plusmn; 0.30</td><td class=bad>1 / 0</td></tr><tr><td class=l>bonn/moving_nonobstructing_box2</td><td>3.6</td><td>3.21 &plusmn; 0.17</td><td class=bad>1 / 0</td><td>3.08 &plusmn; 0.07</td><td>0 / 0</td><td>3.02 &plusmn; 0.16</td><td>0 / 0</td></tr><tr><td class=l>bonn/person_tracking</td><td>4.6</td><td>4.82 &plusmn; 0.32</td><td>0 / 0</td><td>4.70 &plusmn; 0.18</td><td>0 / 0</td><td>4.61 &plusmn; 0.30</td><td>0 / 0</td></tr><tr><td class=l>bonn/person_tracking2</td><td>6.2</td><td>6.49 &plusmn; 1.36</td><td>0 / 0</td><td>6.59 &plusmn; 1.35</td><td>0 / 0</td><td>5.95 &plusmn; 0.88</td><td>0 / 0</td></tr><tr><td class=l>bonn/placing_nonobstructing_box</td><td>n/r</td><td>16.98 &plusmn; 11.81</td><td class=bad>0 / 3</td><td>7.78 &plusmn; 10.20</td><td class=bad>0 / 1</td><td>2.09 &plusmn; 0.22</td><td>0 / 0</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>2.4</td><td>2.43 &plusmn; 0.09</td><td>0 / 0</td><td>2.55 &plusmn; 0.14</td><td>0 / 0</td><td>2.59 &plusmn; 0.07</td><td class=bad>1 / 0</td></tr><tr><td class=l>fr3/walking_rpy</td><td>3.4</td><td>3.34</td><td class=bad>4 / 0</td><td>4.83 &plusmn; 1.58</td><td>0 / 0</td><td>3.79 &plusmn; 0.63</td><td>0 / 0</td></tr><tr><td class=l>fr3/walking_static</td><td>0.7</td><td>0.75 &plusmn; 0.03</td><td>0 / 0</td><td>0.71 &plusmn; 0.04</td><td>0 / 0</td><td>0.72 &plusmn; 0.03</td><td>0 / 0</td></tr><tr><td class=l>fr3/walking_xyz</td><td>1.5</td><td>1.53 &plusmn; 0.03</td><td>0 / 0</td><td>1.54 &plusmn; 0.07</td><td>0 / 0</td><td>1.56 &plusmn; 0.04</td><td>0 / 0</td></tr><tr><td class=l><b>Total</b></td><td></td><td></td><td><b>6 / 3</b> of 65</td><td></td><td><b>0 / 1</b> of 65</td><td></td><td><b>2 / 0</b> of 65</td></tr></table><div class='cap'>Table 3. ATE RMSE (cm, mean &plusmn; std over successful runs) and number of crashed / catastrophic (ATE &gt; 10&nbsp;cm) runs out of 5, for every sequence. Paper = NGD-SLAM [1]; n/r = not reported. Every individual run is listed in <code>results/comparison_*.md</code>.</div>
+<figure><img src="figures/crash_catastrophic_bars.png" style="width:62%">
+<div class="cap">Figure 5. Crashed and catastrophic runs out of 65 for each system version.</div></figure>
+<p>Over the same 13 sequences &times; 5 runs, the final system crashes in 2 runs instead of 6 and has no
+catastrophic run instead of 3 (Table&nbsp;3, Fig.&nbsp;5). The two targeted failures are removed: all five
+<i>walking_rpy</i> runs now complete (3.79&nbsp;&plusmn;&nbsp;0.63&nbsp;cm; per run 3.1/3.6/3.9/3.5/4.9&nbsp;cm), and on
+<i>placing_nonobstructing_box</i> the ATE falls from 16.98&nbsp;&plusmn;&nbsp;11.81 to 2.09&nbsp;&plusmn;&nbsp;0.22&nbsp;cm, with all five
+runs between 1.7 and 2.3&nbsp;cm. The v2 column shows that the recovery fix alone did not solve the carried
+box: one of its runs still failed (28.1&nbsp;cm), and its better mean there came from runs in which the box
+happened not to pull the tracker.</p>
+<p>On the other eleven sequences the mean ATE changes by &minus;0.75 to +0.16&nbsp;cm. The largest changes are
+improvements on <i>crowd</i> (2.84&nbsp;&rarr;&nbsp;2.08&nbsp;cm, also seen with v2, so it comes from the recovery
+changes) and on <i>person_tracking2</i> (6.49&nbsp;&rarr;&nbsp;5.95&nbsp;cm, within that sequence's large spread).
+The largest increase, +0.16&nbsp;cm on <i>walking_halfsphere</i>, is about two standard deviations of the
+run-to-run spread and small in absolute terms. Accuracy on the standard benchmark is therefore preserved.</p>
+<p><b>The two remaining crashes</b> (<i>moving_nonobstructing_box</i> run&nbsp;4 and <i>walking_halfsphere</i>
+run&nbsp;5) are segmentation faults with the same backtrace from our crash reporter:
+<code>Tracking::NeedNewKeyFrame</code> &rarr; <code>KeyFrame::TrackedMapPoints</code> &rarr;
+<code>MapPoint::Observations</code>, during normal tracking (no tracking loss before either crash). The
+reference keyframe holds a pointer to a map point whose memory is no longer valid. ORB-SLAM3 deletes the
+temporary map points it creates for the previous frame after every frame, and NGD-SLAM's optical-flow
+path keeps its own copy of an earlier frame; a pointer surviving through that copy into a keyframe would
+explain the symptom, but we have not confirmed it. This failure did not occur in the 65 baseline runs; we
+cannot tell whether the four unexplained segmentation faults of v3 (before the crash reporter existed)
+had the same cause. It is the main open robustness issue.</p>
+
+<h3>8.2 Ablation: tracking-loss recovery</h3>
+<table><tr><th class=l>Configuration</th><th>Crashes</th><th>ATE per run (cm)</th><th>Mean</th><th>Worst</th></tr><tr><td class=l>Baseline NGD-SLAM</td><td>4 / 5</td><td>3.3 / &#10007; / &#10007; / &#10007; / &#10007;</td><td>3.34</td><td>3.3</td></tr><tr><td class=l>v1: F1&ndash;F5 (crash fix)</td><td>0 / 5</td><td>5.4 / 8.4 / 14.8 / 13.0 / 3.2</td><td>8.95 &plusmn; 4.40</td><td>14.8</td></tr><tr><td class=l>v1 + F7 pose hold</td><td>0 / 5</td><td>3.0 / 3.4 / 35.1 / 3.1 / 3.3</td><td>9.59 &plusmn; 12.76</td><td>35.1</td></tr><tr><td class=l>v1 + F6 local recovery</td><td>0 / 5</td><td>29.6 / 5.5 / 8.8 / 7.6 / 5.7</td><td>11.43 &plusmn; 9.15</td><td>29.6</td></tr><tr><td class=l>v2: v1 + F6 + F7</td><td>0 / 5</td><td>3.5 / 6.7 / 6.8 / 3.6 / 3.5</td><td>4.83 &plusmn; 1.58</td><td>6.8</td></tr></table><div class='cap'>Table 4. Ablation of the tracking-loss recovery on <i>walking_rpy</i> (5 runs each, &#10007; = crash). All configurations other than the baseline are the improved build with run-time switches.</div>
+<p>Both components of F6/F7 are needed. Holding the pose alone gives the best typical run (3.0&ndash;3.4&nbsp;cm)
+but one run relocalised to a wrong place (35&nbsp;cm); local recovery alone recovers earlier but, without
+the hold, accumulates extrapolation error and once locked onto a bad pose (29.6&nbsp;cm). Together they
+produced no catastrophic run.</p>
+
+<h3>8.3 Attached-object masking</h3>
+<figure><img src="figures/placing_error_timeline.png" style="width:90%">
+<div class="cap">Figure 6. Per-frame error on <i>placing_nonobstructing_box</i> after whole-trajectory alignment, all runs.
+A single wrong jump during frames 248&ndash;276 shifts the rest of the trajectory, so after alignment the
+error of a failed run is spread over the whole sequence. The final system shows a short spike while
+the box passes and returns to &asymp;2&nbsp;cm.</div></figure>
+<p>The mask expansion adds little where nothing is carried: averaged over every third frame, the mask
+coverage changes by at most 0.3 percentage points on <i>crowd</i>, <i>person_tracking</i>,
+<i>moving_nonobstructing_box</i>, <i>balloon</i> and <i>walking_xyz</i>, and the largest addition in any evaluated frame was 9&nbsp;% of
+the image (no floor or wall leaks). The Python reference costs 2&ndash;21&nbsp;ms per frame
+depending on the number of surfaces; in C++ it runs in the detector thread.</p>
+
+<h3>8.4 AR registration</h3>
+<table><tr><th>Sequence</th><th>System</th><th>Registration error (px)</th><th>95th pct (px)</th><th>Jitter (px)</th><th>Coverage</th></tr><tr><td class=l>fr3/walking_static</td><td>baseline</td><td>1.2 ± 0.1</td><td>2.5</td><td>1.29 ± 0.01</td><td>100%</td></tr><tr><td class=l>fr3/walking_static</td><td>improved_v3_2</td><td>1.1 ± 0.0</td><td>2.4</td><td>1.29 ± 0.02</td><td>100%</td></tr><tr><td class=l>fr3/walking_static</td><td>improved_v3_2+absorb</td><td>1.1 ± 0.0</td><td>2.4</td><td>1.29 ± 0.02</td><td>100%</td></tr><tr><td class=l>fr3/walking_static</td><td>improved_v3_2+absorb+smooth:12</td><td>1.2 ± 0.0</td><td>2.6</td><td>1.50 ± 0.01</td><td>100%</td></tr><tr><td class=l>fr3/walking_xyz</td><td>baseline</td><td>4.2 ± 0.1</td><td>17.9</td><td>5.11 ± 0.03</td><td>100%</td></tr><tr><td class=l>fr3/walking_xyz</td><td>improved_v3_2</td><td>4.1 ± 0.1</td><td>17.3</td><td>5.10 ± 0.02</td><td>100%</td></tr><tr><td class=l>fr3/walking_xyz</td><td>improved_v3_2+absorb</td><td>4.1 ± 0.1</td><td>17.3</td><td>5.10 ± 0.02</td><td>100%</td></tr><tr><td class=l>fr3/walking_xyz</td><td>improved_v3_2+absorb+smooth:12</td><td>4.7 ± 0.1</td><td>14.8</td><td>5.19 ± 0.01</td><td>100%</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>baseline</td><td>7.3 ± 0.3</td><td>18.6</td><td>5.25 ± 0.04</td><td>100%</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>improved_v3_2</td><td>7.5 ± 0.3</td><td>19.4</td><td>5.30 ± 0.09</td><td>80%</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>improved_v3_2+absorb</td><td>7.5 ± 0.3</td><td>19.4</td><td>5.30 ± 0.09</td><td>80%</td></tr><tr><td class=l>fr3/walking_halfsphere</td><td>improved_v3_2+absorb+smooth:12</td><td>8.1 ± 0.2</td><td>19.0</td><td>4.54 ± 0.05</td><td>80%</td></tr><tr><td class=l>fr3/walking_rpy</td><td>baseline</td><td>11.1 ± 0.0</td><td>25.2</td><td>17.91 ± 0.00</td><td>20%</td></tr><tr><td class=l>fr3/walking_rpy</td><td>improved_v3_2</td><td>13.9 ± 2.2</td><td>40.6</td><td>35.39 ± 12.26</td><td>100%</td></tr><tr><td class=l>fr3/walking_rpy</td><td>improved_v3_2+absorb</td><td>16.2 ± 3.5</td><td>62.3</td><td>22.28 ± 3.27</td><td>100%</td></tr><tr><td class=l>fr3/walking_rpy</td><td>improved_v3_2+absorb+smooth:12</td><td>21.2 ± 3.7</td><td>85.4</td><td>17.15 ± 2.21</td><td>100%</td></tr></table><div class='cap'>Table 5. AR registration on TUM (pixels; mean &plusmn; std over runs). +absorb = jump absorber; +smooth:Hz = One-Euro filter with that minimum cut-off.</div>
+<p>We anchor a virtual 20&nbsp;cm cube at the image centre at the start of 5-second AR sessions and project
+it with the SLAM pose and with the ground-truth pose; the pixel distance is the registration error, and
+the second temporal difference of that error measures jitter. On the three normal sequences the
+registration error is 1&ndash;8&nbsp;px. <b>Pose smoothing hurts</b>: a One-Euro filter at 1/4/12&nbsp;Hz minimum
+cut-off raised the error on <i>walking_xyz</i> from 4.0 to 14.4/7.1/4.7&nbsp;px without reducing jitter
+(measured on the v2 trajectories; the 12&nbsp;Hz setting is repeated for the final system in Table&nbsp;5),
+because the SLAM pose is already close to the ground-truth noise floor and the filter only adds lag; it
+remains available but is off by default. On <i>walking_rpy</i> the jitter comes from a few
+recovery jumps, which the jump absorber targets: jitter falls from 35.4 to 22.3&nbsp;px for an increase
+in registration error from 13.9 to 16.2&nbsp;px, with no effect on the normal sequences. The baseline row of
+<i>walking_rpy</i> looks better (11.1&nbsp;px) only because it covers the 20&nbsp;% of sessions before its crash;
+coverage on <i>walking_halfsphere</i> is 80&nbsp;% for the final system because of its one crashed run.</p>
+<figure><img src="figures/ar_occlusion_stills.jpg" style="width:96%">
+<div class="cap">Figure 7. AR overlay on <i>placing_nonobstructing_box</i>. Left of each pair: naive overlay. Right: our
+pipeline with depth-tested occlusion, lighting and contact shadow; the person walking in front correctly hides the object.</div></figure>
+
+<h3>8.5 Towards sensor-free occlusion: monocular depth</h3>
+<p>Phones such as ours have no depth sensor, so AR occlusion would need estimated depth. We exported Depth Anything
+V2-Small [13] to ONNX, ran it with OpenVINO on the laptop's integrated GPU, and compared its output with the sensor depth
+after a per-frame scale-and-shift fit (fitting on 200 random valid pixels gives the same result as fitting on all pixels,
+so a sparse SLAM map would be enough to scale it).</p>
+<table><tr><th class=l>Sequence</th><th>Frames</th><th>AbsRel</th><th>RMSE (m)</th><th>&delta;&lt;1.25</th></tr>
+<tr><td class=l>bonn/balloon</td><td>44</td><td>0.056</td><td>0.20</td><td>0.973</td></tr>
+<tr><td class=l>bonn/crowd</td><td>93</td><td>0.066</td><td>0.23</td><td>0.969</td></tr>
+<tr><td class=l>fr3/walking_xyz</td><td>83</td><td>0.146</td><td>1.26</td><td>0.876</td></tr></table>
+<div class='cap'>Table 6. Depth Anything V2-Small (input 364&times;490, fp16, integrated GPU) against sensor depth after
+per-frame scale-and-shift alignment. Evaluated on a subset of frames of each sequence (<code>results/depth/</code>).</div>
+<p>On Bonn the relative error is about 6&nbsp;%, good enough to decide whether a person is in front of a virtual object
+about 1&nbsp;m away. On <i>walking_xyz</i> it is much worse, mainly because of the far background and of frames where
+one affine fit cannot cover both near and far parts (AbsRel up to 0.42). Speed is the larger problem: 341&nbsp;ms per
+frame at 364&times;490 (86&nbsp;ms at 266&times;350), 2.3&nbsp;s on the CPU, and INT8 quantisation was slower still
+on this GPU. These timings were taken on battery and are pessimistic, but even several times faster the model would
+not run at camera rate alongside the tracker, so we keep sensor depth for the AR layer and leave monocular operation
+as future work.</p>
+
+<h2>9. Discussion, trade-offs and remaining limitations</h2>
+<ul>
+<li><b>Robustness vs accuracy while lost.</b> Surviving a tracking loss means producing poses for frames that the
+baseline never reports. On <i>walking_rpy</i> the improved system's ATE (3.79&nbsp;cm) is higher than the
+baseline's single surviving run (3.34&nbsp;cm), because it is measured on all frames including the hard
+40 frames. The comparison is between "a pose for 100&nbsp;% of frames" and "a crash in 80&nbsp;% of runs".</li>
+<li><b>Attached-object masking</b> needs the object to touch a detected person without a depth step.
+A box pushed along the floor is connected to the floor surface and is not masked; an object that
+enters before its carrier is visible (frame 230 of Fig.&nbsp;3) is not masked; independently moving objects
+(the balloon) are not covered. A general motion-segmentation stage would address these at more cost.</li>
+<li><b>Tuning-set disclosure.</b> The expansion was developed while inspecting <i>placing_nonobstructing_box</i>;
+its result there is partly a tuning-set result. The other twelve sequences were used only to check
+that it does no harm.</li>
+<li><b>One crash type remains.</b> Two of 65 runs still end in a segmentation fault in keyframe
+bookkeeping (&sect;8.1). Its backtrace is known but the root cause is not confirmed, so we report it rather
+than claim crash-free operation.</li>
+<li><b>Statistics.</b> Five runs per configuration show the run-to-run spread but are a small sample; we
+report every run.</li>
+<li><b>AR layer.</b> Lighting is a global estimate (no light direction or shadows from real lights);
+occlusion uses sensor depth and inherits its holes at object boundaries; the Python renderer
+(&asymp;118&nbsp;ms per frame including the comparison view) is an offline tool, not a real-time renderer.</li>
+<li><b>Monocular use.</b> NGD-SLAM requires a depth sensor. Phones such as our Galaxy S23 have none;
+running the tracker on estimated depth is future work. Our demo shows only the occlusion half on a phone: a static S23 camera with Depth Anything depth, without tracking.</li>
+</ul>
+
+<h2>10. Conclusion and future work</h2>
+<p>NGD-SLAM reaches its published accuracy on CPU-only hardware, but a run-level evaluation shows it is
+not dependable: it crashes after tracking loss and on latent memory and numerical errors, and it fails
+badly when a person carries an object, which is common in the real scenes where AR is used. Root-cause
+analysis led to small, targeted changes that remove the two targeted failures and cut crashes from 6 to 2 (catastrophic runs 3 to 0) in our 65-run evaluation without
+affecting accuracy on the standard sequences, and an AR layer whose registration we measured against
+ground truth. Future work: motion-based segmentation for independently moving objects, running the
+tracker on monocular depth from Depth Anything for phones, and a GPU renderer for live AR.</p>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] Y. Zhang, M. Bujanca, M. Luj&aacute;n, "NGD-SLAM: Towards Real-Time Dynamic SLAM without GPU," IROS 2025 (arXiv:2405.07392). Code: github.com/yuhaozhang7/NGD-SLAM.</p>
+<p>[2] R. Mur-Artal, J. D. Tard&oacute;s, "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras," IEEE T-RO 33(5), 2017.</p>
+<p>[3] C. Campos, R. Elvira, J. J. G&oacute;mez Rodr&iacute;guez, J. M. M. Montiel, J. D. Tard&oacute;s, "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual-Inertial and Multi-Map SLAM," IEEE T-RO 37(6), 2021.</p>
+<p>[4] E. Rublee, V. Rabaud, K. Konolige, G. Bradski, "ORB: An efficient alternative to SIFT or SURF," ICCV 2011.</p>
+<p>[5] C. Yu et al., "DS-SLAM: A Semantic Visual SLAM towards Dynamic Environments," IROS 2018.</p>
+<p>[6] B. Bescos, J. M. F&aacute;cil, J. Civera, J. Neira, "DynaSLAM: Tracking, Mapping, and Inpainting in Dynamic Scenes," IEEE RA-L 3(4), 2018.</p>
+<p>[7] F. Zhong, S. Wang, Z. Zhang, C. Chen, Y. Wang, "Detect-SLAM: Making Object Detection and SLAM Mutually Beneficial," WACV 2018.</p>
+<p>[8] E. Palazzolo, J. Behley, P. Lottes, P. Gigu&egrave;re, C. Stachniss, "ReFusion: 3D Reconstruction in Dynamic Environments for RGB-D Cameras Exploiting Residuals," IROS 2019.</p>
+<p>[9] Zhong et al., "Dynamic Visual SLAM using a General 3D Prior," CVPR 2026.</p>
+<p>[10] dog-qiuqiu, "Yolo-Fastest," github.com/dog-qiuqiu/Yolo-Fastest; J. Redmon, A. Farhadi, "YOLOv3: An Incremental Improvement," arXiv:1804.02767, 2018.</p>
+<p>[11] B. D. Lucas, T. Kanade, "An Iterative Image Registration Technique with an Application to Stereo Vision," IJCAI 1981.</p>
+<p>[12] M. Ester, H.-P. Kriegel, J. Sander, X. Xu, "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise," KDD 1996.</p>
+<p>[13] L. Yang, B. Kang, Z. Huang, Z. Zhao, X. Xu, J. Feng, H. Zhao, "Depth Anything V2," NeurIPS 2024.</p>
+<p>[14] G. Casiez, N. Roussel, D. Vogel, "1&euro; Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems," CHI 2012.</p>
+<p>[15] J. Sturm, N. Engelhard, F. Endres, W. Burgard, D. Cremers, "A Benchmark for the Evaluation of RGB-D SLAM Systems," IROS 2012.</p>
+<p>[16] S. Umeyama, "Least-Squares Estimation of Transformation Parameters Between Two Point Patterns," IEEE TPAMI 13(4), 1991.</p>
+<p>[17] M. Grupp, "evo: Python package for the evaluation of odometry and SLAM," github.com/MichaelGrupp/evo, 2017.</p>
+</div>
+
+</body>
+</html>

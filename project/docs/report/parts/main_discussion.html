@@ -1,0 +1,22 @@
+<p>Over the same 13 sequences &times; 5 runs, the final system crashes in 2 runs instead of 6 and has no
+catastrophic run instead of 3 (Table&nbsp;3, Fig.&nbsp;5). The two targeted failures are removed: all five
+<i>walking_rpy</i> runs now complete (3.79&nbsp;&plusmn;&nbsp;0.63&nbsp;cm; per run 3.1/3.6/3.9/3.5/4.9&nbsp;cm), and on
+<i>placing_nonobstructing_box</i> the ATE falls from 16.98&nbsp;&plusmn;&nbsp;11.81 to 2.09&nbsp;&plusmn;&nbsp;0.22&nbsp;cm, with all five
+runs between 1.7 and 2.3&nbsp;cm. The v2 column shows that the recovery fix alone did not solve the carried
+box: one of its runs still failed (28.1&nbsp;cm), and its better mean there came from runs in which the box
+happened not to pull the tracker.</p>
+<p>On the other eleven sequences the mean ATE changes by &minus;0.75 to +0.16&nbsp;cm. The largest changes are
+improvements on <i>crowd</i> (2.84&nbsp;&rarr;&nbsp;2.08&nbsp;cm, also seen with v2, so it comes from the recovery
+changes) and on <i>person_tracking2</i> (6.49&nbsp;&rarr;&nbsp;5.95&nbsp;cm, within that sequence's large spread).
+The largest increase, +0.16&nbsp;cm on <i>walking_halfsphere</i>, is about two standard deviations of the
+run-to-run spread and small in absolute terms. Accuracy on the standard benchmark is therefore preserved.</p>
+<p><b>The two remaining crashes</b> (<i>moving_nonobstructing_box</i> run&nbsp;4 and <i>walking_halfsphere</i>
+run&nbsp;5) are segmentation faults with the same backtrace from our crash reporter:
+<code>Tracking::NeedNewKeyFrame</code> &rarr; <code>KeyFrame::TrackedMapPoints</code> &rarr;
+<code>MapPoint::Observations</code>, during normal tracking (no tracking loss before either crash). The
+reference keyframe holds a pointer to a map point whose memory is no longer valid. ORB-SLAM3 deletes the
+temporary map points it creates for the previous frame after every frame, and NGD-SLAM's optical-flow
+path keeps its own copy of an earlier frame; a pointer surviving through that copy into a keyframe would
+explain the symptom, but we have not confirmed it. This failure did not occur in the 65 baseline runs; we
+cannot tell whether the four unexplained segmentation faults of v3 (before the crash reporter existed)
+had the same cause. It is the main open robustness issue.</p>
